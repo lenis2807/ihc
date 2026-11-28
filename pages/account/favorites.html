@@ -33,9 +33,9 @@
       <a class="btn btn--primary" href="#coleccion">Crear colección</a>
     </div>
     <nav class="favorites__tabs" aria-label="Filtros de favoritos">
-      <a class="is-active" href="#habitaciones">Habitaciones <span>6</span></a><a href="#roomies">Roomies <span>4</span></a><a href="#colecciones">Colecciones <span>2</span></a>
+      <a class="is-active" href="#habitaciones" data-favorites-tab="habitaciones">Habitaciones <span>6</span></a><a href="#roomies" data-favorites-tab="roomies">Roomies <span data-roomie-count>0</span></a><a href="#colecciones" data-favorites-tab="colecciones">Colecciones <span>2</span></a>
     </nav>
-    <div class="favorites__layout">
+    <div class="favorites__layout" id="favorites-room-layout">
       <section class="favorites__saved" id="habitaciones" aria-labelledby="saved-title">
         <div class="favorites__summary"><h2 id="saved-title">6 habitaciones guardadas</h2><a href="#habitaciones">Más recientes⌄</a></div>
         <div class="favorites__grid">
@@ -55,7 +55,15 @@
         <section class="favorites__tip"><h2>Compara con calma</h2><p>Revisa ubicación, reglas de convivencia y costos totales antes de coordinar una visita.</p></section>
       </aside>
     </div>
+    <section class="favorites__saved" id="roomies" aria-labelledby="saved-roomies-title" hidden>
+      <div class="favorites__summary"><h2 id="saved-roomies-title">Roomies guardados</h2><a href="../roomies/search.html">Explorar perfiles</a></div>
+      <div class="favorites__grid" data-saved-roomies></div>
+      <p class="roomie-favorites__empty" data-roomies-empty>Aún no guardaste perfiles de roomies.</p>
+    </section>
   </main>
   <nav class="mobile-bottom-nav" aria-label="Navegación móvil"><a href="home.html" aria-label="Inicio"><img src="../../img/icons/Inicio.svg" alt=""></a><a href="home.html#rooms-heading" aria-label="Buscar"><img src="../../img/icons/buscar.svg" alt=""></a><span aria-label="Publicar, próximamente" aria-disabled="true"><img src="../../img/icons/publicar.svg" alt=""></span><span aria-label="Mensajes, próximamente" aria-disabled="true"><img src="../../img/icons/mensajes.svg" alt=""></span><a href="profile.html" aria-label="Perfil"><img src="../../img/icons/perfil.svg" alt=""></a></nav>
+  <script src="../../js/roomies-data.js" defer></script>
+  <script src="../../js/roomie-favorites.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
 </body>
 </html>

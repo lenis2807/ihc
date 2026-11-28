@@ -864,6 +864,92 @@ h1, h2, h3, p {
         width: 130px;
     }
 }
+
+/* Mensajería de roomies */
+.roomie-messages {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr) 280px;
+  width: min(100% - 48px, 1440px);
+  min-height: max(580px, calc(100vh - 112px));
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 8px 28px rgb(25 50 70 / 7%);
+}
+.roomie-messages [hidden] { display: none !important; }
+.roomie-messages__inbox, .roomie-messages__chat, .roomie-messages__sidebar { min-width: 0; }
+.roomie-messages__inbox { border-right: 1px solid var(--line); }
+.roomie-messages__inbox-head { padding: 24px 22px 16px; }
+.roomie-messages__browse { display: none; color: var(--primary); font-size: 11px; font-weight: 600; text-decoration: none; }
+.roomie-messages__inbox-head h1 { color: var(--primary); font-size: 22px; }
+.roomie-messages__inbox-head p { margin-top: 5px; color: var(--muted); font-size: 12px; }
+.roomie-messages__search { display: flex; align-items: center; gap: 9px; margin: 0 16px 12px; padding: 0 12px; min-height: 42px; border: 1px solid var(--line); border-radius: 10px; }
+.roomie-messages__search svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; color: var(--muted); }
+.roomie-messages__search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 12px; }
+.roomie-messages__conversation-list { display: grid; }
+.roomie-messages__conversation { display: flex; align-items: center; gap: 11px; min-height: 78px; width: 100%; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); text-align: left; background: var(--white); color: inherit; font: inherit; cursor: pointer; }
+.roomie-messages__conversation:hover, .roomie-messages__conversation.is-active { background: #edf8f6; }
+.roomie-messages__conversation img, .roomie-messages__chat-head > img { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; }
+.roomie-messages__conversation-copy { display: grid; gap: 5px; min-width: 0; flex: 1; }
+.roomie-messages__conversation-copy strong { color: var(--primary); font-size: 13px; }
+.roomie-messages__conversation-copy small { overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.roomie-messages__conversation time { align-self: flex-start; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.roomie-messages__empty-small { padding: 18px; color: var(--muted); font-size: 12px; }
+.roomie-messages__chat { display: flex; flex-direction: column; min-height: 0; }
+.roomie-messages__chat-head { display: flex; align-items: center; gap: 12px; min-height: 78px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.roomie-messages__chat-head h2 { color: var(--primary); font-size: 14px; }
+.roomie-messages__chat-head p { display: flex; align-items: center; gap: 6px; margin-top: 5px; color: var(--muted); font-size: 11px; }
+.roomie-messages__online-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.roomie-messages__profile-link { margin-left: auto; color: var(--primary); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.roomie-messages__back { display: none; border: 0; background: transparent; color: var(--primary); font-size: 22px; cursor: pointer; }
+.roomie-messages__history { display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 260px; padding: 22px; overflow-y: auto; background: #fbfcfd; }
+.roomie-messages__bubble { max-width: min(78%, 520px); padding: 11px 14px 8px; border-radius: 14px; }
+.roomie-messages__bubble p { margin: 0; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.roomie-messages__bubble time { display: block; margin-top: 5px; text-align: right; font-size: 9px; opacity: .7; }
+.roomie-messages__bubble--received { align-self: flex-start; border: 1px solid var(--line); border-bottom-left-radius: 4px; background: var(--white); color: var(--ink); }
+.roomie-messages__bubble--sent { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--primary); color: var(--white); }
+.roomie-messages__composer { display: flex; align-items: flex-end; gap: 10px; padding: 14px 16px 8px; border-top: 1px solid var(--line); }
+.roomie-messages__composer textarea { flex: 1; min-width: 0; max-height: 120px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--white); font: inherit; font-size: 12px; }
+.roomie-messages__composer button { min-height: 44px; padding: 0 14px; white-space: nowrap; }
+.roomie-messages__hint { padding: 0 16px 12px; color: var(--muted); font-size: 10px; text-align: right; }
+.roomie-messages__sidebar { padding: 26px 20px; border-left: 1px solid var(--line); text-align: center; }
+.roomie-messages__side-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+.roomie-messages__sidebar h2 { margin-top: 12px; color: var(--primary); font-size: 16px; }
+.roomie-messages__side-identity, .roomie-messages__side-location { margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.roomie-messages__side-location { color: var(--primary); }
+.roomie-messages__sidebar > .btn { width: 100%; min-height: 40px; margin-top: 16px; font-size: 12px; }
+.roomie-messages__about, .roomie-messages__safety { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); text-align: left; }
+.roomie-messages__about h3, .roomie-messages__safety strong { color: var(--primary); font-size: 12px; }
+.roomie-messages__about p, .roomie-messages__safety p { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.roomie-messages__safety { padding: 14px; border: 0; border-radius: 12px; background: #f0f8f7; }
+.roomie-messages__no-selection { display: grid; align-content: center; justify-items: center; padding: 32px; text-align: center; }
+.roomie-messages__no-selection > div { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #edf8f6; color: var(--primary); font-size: 28px; }
+.roomie-messages__no-selection h2 { margin-top: 18px; color: var(--primary); font-size: 18px; }
+.roomie-messages__no-selection p { max-width: 320px; margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 1100px) {
+  .roomie-messages { grid-template-columns: 300px minmax(0, 1fr); }
+  .roomie-messages__sidebar { display: none; }
+}
+@media (max-width: 767px) {
+  .roomie-messages { position: relative; grid-template-columns: minmax(0, 1fr); width: 100%; min-height: calc(100dvh - 70px); margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .roomie-messages__inbox { border-right: 0; }
+  .roomie-messages__browse { display: inline-block; margin-bottom: 12px; }
+  .roomie-messages__chat { display: none; }
+  .roomie-messages.has-selection .roomie-messages__inbox { display: none; }
+  .roomie-messages.has-selection .roomie-messages__chat { display: flex; min-height: calc(100dvh - 70px); }
+  .roomie-messages__chat-head { min-height: 70px; padding: 10px 12px; }
+  .roomie-messages__back { display: block; }
+  .roomie-messages__history { padding: 16px 12px; }
+  .roomie-messages__bubble { max-width: 88%; }
+  .roomie-messages__composer { gap: 7px; padding: 10px 10px 6px; }
+  .roomie-messages__composer button { padding: 0 11px; }
+  .roomie-messages__hint { padding-right: 10px; font-size: 9px; }
+  .roomie-messages__no-selection { min-height: 50vh; }
+}
 .site-header__mobile-alert {
     display: flex;
     align-items: center;
@@ -4126,6 +4212,29 @@ a.chip:hover {
   color: var(--muted);
 }
 
+.room-card__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.room-card__rating-stars {
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+
+.room-card__rating-score {
+  color: var(--primary);
+}
+
+.room-card__rating-count {
+  color: var(--muted);
+}
+
 /* Estado: sin resultados */
 .results__empty {
   display: none;
@@ -4303,6 +4412,20 @@ a.chip:hover {
   font-size: 12px;
   color: var(--primary);
   text-decoration: underline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.filters__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filters__close,
+.filters-backdrop {
+  display: none;
 }
 
 .filters__group {
@@ -4338,6 +4461,48 @@ a.chip:hover {
 
 .filters__submit {
   width: 100%;
+}
+
+@media (max-width: 767px) {
+  body.filters-open {
+    overflow: hidden;
+  }
+
+  .filters.filters--open {
+    position: fixed;
+    z-index: 1201;
+    inset: 12px auto 12px 12px;
+    display: block;
+    width: min(400px, calc(100vw - 24px));
+    overflow-y: auto;
+    box-shadow: 0 12px 40px rgba(5, 32, 76, 0.22);
+  }
+
+  .filters-backdrop.filters-backdrop--visible {
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(5, 32, 76, 0.45);
+  }
+
+  .filters__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 22px;
+    line-height: 1;
+  }
 }
 
 /* Escritorio */
@@ -4584,6 +4749,7 @@ a.chip:hover {
   grid-template-areas:
     "title"
     "place"
+    "type"
     "price";
   gap: 8px;
   padding-bottom: 16px;
@@ -4604,6 +4770,12 @@ a.chip:hover {
   color: var(--muted);
 }
 
+.detail__type {
+  grid-area: type;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .detail__price {
   grid-area: price;
   margin-top: 8px;
@@ -4613,7 +4785,9 @@ a.chip:hover {
 }
 
 .detail__price span {
-  font-size: 30px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .detail__subtitle {
@@ -4862,7 +5036,8 @@ a.chip:hover {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "title price"
-      "place place";
+      "place place"
+      "type type";
     align-items: start;
     gap: 4px 16px;
   }
@@ -4922,7 +5097,7 @@ a.chip:hover {
 
   .detail__score {
     justify-content: flex-start;
-    gap: 200px;
+    gap: clamp(16px, 7vw, 72px);
   }
 
   .detail__score-number {
@@ -5933,6 +6108,22 @@ a.chip:hover {
   color: var(--muted);
 }
 
+.roomies__empty {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--muted);
+  text-align: center;
+}
+
+.roomies [hidden] {
+  display: none !important;
+}
+
+.roomies__feature { display: contents; }
+.roomies__feature[hidden] { display: none !important; }
+
 .roomies__meta-desktop {
   display: none;
 }
@@ -6389,6 +6580,87 @@ a.chip:hover {
   }
 }
 
+/* Perfiles y contacto de roomies */
+.roomie-detail,
+.roomie-contact { width: min(100% - 32px, 1120px); margin: 0 auto; padding: 24px 0 48px; }
+.roomie-detail__breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; color: var(--muted); font-size: 12px; }
+.roomie-detail__breadcrumb a,
+.roomie-contact__back { color: var(--primary); font-weight: 600; text-decoration: none; }
+.roomie-detail__notice { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); color: var(--muted); }
+.roomie-detail__hero { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
+.roomie-detail__photo { width: min(100%, 280px); aspect-ratio: 1; justify-self: center; border-radius: 16px; object-fit: cover; background: var(--mint); }
+.roomie-detail__identity { min-width: 0; }
+.roomie-detail__verified { display: inline-block; margin: 0 0 8px; color: var(--teal-dark); font-size: 12px; font-weight: 700; }
+.roomie-detail__identity h1 { color: var(--primary); font-size: clamp(26px, 5vw, 34px); line-height: 1.2; overflow-wrap: anywhere; }
+.roomie-detail__subtitle, .roomie-detail__locations, .roomie-detail__activity, .roomie-detail__response { margin-top: 8px; color: var(--muted); line-height: 1.5; }
+.roomie-detail__facts, .roomie-detail__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.roomie-detail__facts li, .roomie-detail__tags li { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--primary); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.roomie-detail__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.roomie-detail__actions .btn { min-height: 44px; }
+.roomie-detail__response { font-size: 12px; }
+.roomie-detail__columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+.roomie-detail__main-column, .roomie-detail__side-column { display: grid; align-content: start; gap: 18px; min-width: 0; }
+.roomie-detail__panel { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.roomie-detail__panel h2 { color: var(--primary); font-size: 20px; line-height: 1.3; }
+.roomie-detail__panel > p { margin-top: 12px; color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
+.roomie-detail__section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.roomie-detail__rating { display: flex; align-items: center; gap: 6px; color: var(--primary); }
+.roomie-detail__rating span { color: #d99d22; letter-spacing: 1px; }
+.roomie-detail__rating small { color: var(--muted); }
+.roomie-detail__review { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.6; }
+.roomie-detail__review footer, .roomie-detail__reference-by { margin-top: 8px; color: var(--primary); font-size: 12px; font-weight: 600; }
+.roomie-detail__compat ul { display: grid; gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+.roomie-detail__compat li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; color: var(--muted); font-size: 13px; }
+.roomie-detail__compat li strong { color: var(--primary); }
+.roomie-detail__compat progress { grid-column: 1 / -1; width: 100%; height: 8px; accent-color: var(--teal); }
+.roomie-detail__panel blockquote { margin-top: 12px; color: var(--muted); line-height: 1.6; }
+.roomie-modal[hidden] { display: none !important; }
+.roomie-modal { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 20px; }
+.roomie-modal__backdrop { position: absolute; inset: 0; background: rgb(15 31 45 / 55%); }
+.roomie-modal__panel { position: relative; display: grid; justify-items: center; gap: 14px; width: min(100%, 440px); padding: 32px 24px 24px; border-radius: 20px; background: var(--white); text-align: center; }
+.roomie-modal__panel h2 { color: var(--primary); font-size: 24px; }
+.roomie-modal__panel p { color: var(--muted); line-height: 1.5; }
+.roomie-modal__panel .btn { width: 100%; }
+.roomie-modal__close { position: absolute; top: 10px; right: 14px; border: 0; background: none; color: var(--muted); font-size: 28px; cursor: pointer; }
+.roomie-modal__check { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--mint); color: var(--teal-dark); font-size: 28px; font-weight: 700; }
+.roomie-modal-open { overflow: hidden; }
+
+.roomie-contact__back { display: inline-block; margin-bottom: 18px; }
+.roomie-contact__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.roomie-contact__intro, .roomie-contact__form { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+.roomie-contact__eyebrow { color: var(--teal-dark); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.roomie-contact__intro h1 { margin-top: 10px; color: var(--primary); font-size: clamp(24px, 5vw, 32px); line-height: 1.2; }
+.roomie-contact__intro > p:not(.roomie-contact__eyebrow) { margin-top: 12px; color: var(--muted); line-height: 1.6; }
+.roomie-contact__person { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 12px; border-radius: 14px; background: var(--page); }
+.roomie-contact__person img { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; }
+.roomie-contact__person div { display: grid; gap: 5px; min-width: 0; }
+.roomie-contact__person strong { color: var(--primary); }
+.roomie-contact__person span { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.roomie-contact__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.roomie-contact__field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.roomie-contact__field label { color: var(--ink); font-size: 12px; font-weight: 600; }
+.roomie-contact__field input, .roomie-contact__field textarea { width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font: inherit; font-size: 14px; }
+.roomie-contact__field textarea { resize: vertical; }
+.roomie-contact__field [aria-invalid="true"] { border-color: var(--error, #c74646); }
+.roomie-contact__error, .roomie-contact__form-error { min-height: 14px; color: var(--error, #c74646); font-size: 11px; }
+.roomie-contact__submit { width: 100%; min-height: 46px; }
+.roomie-favorite-card { position: relative; padding-right: 70px; }
+.roomie-favorite-card > span { flex: 1; }
+.roomie-favorite-card > span a { margin-top: auto; color: var(--primary); font-size: 11px; font-weight: 700; }
+.roomie-favorite-card__remove { align-self: center; margin-right: 12px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--primary); font: inherit; font-size: 10px; cursor: pointer; }
+.roomie-favorites__empty { padding: 20px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
+
+@media (min-width: 768px) {
+  .roomie-detail, .roomie-contact { width: min(100% - 64px, 1120px); padding-top: 32px; }
+  .roomie-detail__hero { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: center; gap: 28px; padding: 28px; }
+  .roomie-detail__photo { width: 100%; }
+  .roomie-detail__columns { grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 20px; }
+  .roomie-detail__panel, .roomie-contact__intro, .roomie-contact__form { padding: 26px; }
+  .roomie-contact__layout { grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); align-items: start; gap: 24px; }
+  .roomie-contact__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roomie-contact__field--wide, .roomie-contact__form-error, .roomie-contact__submit { grid-column: 1 / -1; }
+}
+
 /* Detalle: ajuste de la galería en escritorio */
 @media (min-width: 768px) {
   .detail__gallery {
@@ -6398,6 +6670,15 @@ a.chip:hover {
 
   .detail__photo--main {
     min-height: 0;
+  }
+
+  .detail__gallery--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail__gallery--single .detail__photo--main {
+    grid-column: 1;
+    grid-row: 1 / -1;
   }
 }
 
@@ -6674,13 +6955,30 @@ a.chip:hover {
     font-size: 14px;
 }
 
-/* Botón visual sin envío real */
-.subscription-form__submit:disabled {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: var(--white);
-    opacity: 1;
-    cursor: not-allowed;
+.subscription-toast[hidden] { display: none; }
+.subscription-toast {
+    position: fixed;
+    z-index: 2000;
+    right: 16px;
+    bottom: 24px;
+    width: min(440px, calc(100vw - 32px));
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 12px 32px rgb(20 43 63 / 18%);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .subscription-toast {
+        right: 16px;
+        bottom: calc(84px + env(safe-area-inset-bottom));
+        font-size: 13px;
+    }
 }
 
 /* =====================================
