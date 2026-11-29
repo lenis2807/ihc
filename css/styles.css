@@ -20,6 +20,8 @@
   --pressed: #033a93;
   --warning: #ea6f01;
   --font: 'Montserrat', Arial, sans-serif;
+  --teal: #14c8aa;
+  --teal-dark: #0b8f7a;
 }
 
 /* RESET Y ACCESIBILIDAD */
@@ -4398,7 +4400,8 @@ h1, h2, h3, p {
   .roomies { gap: 24px; padding-top: 36px; }
   .roomies__profile { gap: 32px; }
   .roomies__avatar { width: 280px; height: 210px; }
-}
+
+/* Incoming rules used by current pages but not defined on the current side. */
 .site-header__icon {
   display: grid;
   place-items: center;
@@ -4418,7 +4421,13 @@ h1, h2, h3, p {
   font-size: 11px;
   font-weight: 600;
 }
+.site-nav__link--active {
+  color: var(--primary);
+  font-weight: 700;
+}
+}
 
+/* Buscador de ubicación */
 .room-search {
   background: var(--white);
   border-bottom: 1px solid var(--line);
@@ -5031,7 +5040,6 @@ h1, h2, h3, p {
   fill: currentColor;
 }
 
-
 .detail__save-text--done,
 .detail--saved .detail__save-text--idle {
   display: none;
@@ -5046,7 +5054,6 @@ h1, h2, h3, p {
     "place"
     "type"
     "price";
-
   gap: 8px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
@@ -5603,7 +5610,6 @@ h1, h2, h3, p {
   color: var(--ink);
 }
 
-
 .review__field {
   display: flex;
   flex-direction: column;
@@ -6147,7 +6153,8 @@ h1, h2, h3, p {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
     "title price"
-    "place place";
+    "place place"
+    "type type";
     align-items: start;
     gap: 4px 16px;
   }
@@ -6277,7 +6284,6 @@ h1, h2, h3, p {
     grid-row: 1 / -1;
   }
 }
-
 
 
 /* =====================================
