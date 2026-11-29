@@ -48,18 +48,17 @@
                 <a href="home.html"
                 aria-current="page">Inicio</a>
 
-                <a href="#roomies-heading">
+                <a href="../roomies/search.html">
                     Buscar roomies
                 </a>
 
-                <a href="#rooms-heading">
+                <a href="../rooms/search.html">
                     Habitaciones
                 </a>
 
-                <span class="nav-unavailable"
-                    aria-disabled="true">
+                <a href="../roomies/messages.html">
                     Mensajes
-                </span>
+                </a>
             </nav>
 
             <!-- Acciones de usuario registrado -->
@@ -154,15 +153,17 @@
 
         <div class="search-panel">
           <div class="search-panel__tabs" aria-label="Buscar por tipo">
-            <a class="btn btn--primary" href="#rooms-heading">
+            <button class="btn btn--primary" type="button"
+                    data-search-type="rooms" aria-pressed="true">
               <span class="label-desktop">Busco habitación</span>
               <span class="label-mobile">Habitación</span>
-            </a>
+            </button>
 
-            <a class="btn btn--outline" href="#roomies-heading">
+            <button class="btn btn--outline" type="button"
+                    data-search-type="roomies" aria-pressed="false">
               <span class="label-desktop">Busco roomie</span>
               <span class="label-mobile">Roomie</span>
-            </a>
+            </button>
           </div>
 
           <form class="search-panel__form"
@@ -203,8 +204,11 @@
           </form>
 
           <p class="search-panel__hint">
-            Búsquedas populares: PUCP · UPC Monterrico ·
-            Miraflores · San Miguel
+            Búsquedas populares:
+            <a href="#ubicacion" data-search-location="PUCP">PUCP</a> ·
+            <a href="#ubicacion" data-search-location="UPC Monterrico">UPC Monterrico</a> ·
+            <a href="#ubicacion" data-search-location="Miraflores">Miraflores</a> ·
+            <a href="#ubicacion" data-search-location="San Miguel">San Miguel</a>
           </p>
         </div>
       </div>
@@ -225,7 +229,7 @@
           <div class="home-discovery__cards home-discovery__cards--people">
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="../roomies/detail.html?id=1">
                 <div class="card__media card__media--person">
                   <img src="../../img/profiles/lucia.png"
                        alt="Fotografía de Lucía">
@@ -238,7 +242,7 @@
             </article>
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="../roomies/detail.html?id=2">
                 <div class="card__media card__media--person">
                   <img src="../../img/profiles/diego.png"
                        alt="Fotografía de Diego">
@@ -251,7 +255,7 @@
             </article>
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="../roomies/detail.html?id=3">
                 <div class="card__media card__media--person">
                   <img src="../../img/profiles/mariana.png"
                        alt="Fotografía de Mariana">
@@ -274,7 +278,7 @@
           <div class="home-discovery__cards home-discovery__cards--rooms">
 
             <article class="card room-card">
-              <a href="../rooms/detail.html?id=room-pucp">
+              <a href="../rooms/detail.html?id=1">
                 <div class="card__media card__media--room">
                   <img src="../../img/rooms/room-01.png"
                        alt="Habitación en San Miguel">
@@ -287,7 +291,7 @@
             </article>
 
             <article class="card room-card">
-              <a href="../rooms/detail.html?id=room-pueblo-libre">
+              <a href="../rooms/detail.html?id=2">
                 <div class="card__media card__media--room">
                   <img src="../../img/rooms/habitacion-01.png"
                        alt="Habitación luminosa en Pueblo Libre">
@@ -300,7 +304,7 @@
             </article>
 
             <article class="card room-card">
-              <a href="../rooms/detail.html?id=room-magdalena">
+              <a href="../rooms/detail.html?id=3">
                 <div class="card__media card__media--room">
                   <img src="../../img/rooms/room-03.png"
                        alt="Habitación tranquila en Magdalena">
@@ -465,5 +469,7 @@
 
 </nav>
   <script src="../../js/session.js" defer></script>
+  <script src="../../js/home.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
 </body>
 </html>

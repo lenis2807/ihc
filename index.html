@@ -16,14 +16,14 @@
   <header class="site-header">
     <div class="site-header__inner">
 
-      <a class="site-logo" href="index.html"
+      <a class="site-logo" href="#home-title"
          aria-label="ShareRoom, ir al inicio">
         <span class="site-logo__symbol" aria-hidden="true">SR</span>
         <span>ShareRoom</span>
       </a>
 
       <nav class="site-nav" aria-label="Navegación principal">
-        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="#home-title" aria-current="page">Inicio</a>
         <a href="#roomies-heading">Buscar roomies</a>
         <a href="#rooms-heading">Habitaciones</a>
         <span class="nav-unavailable"
@@ -98,21 +98,25 @@
           <div class="search-panel__tabs"
                aria-label="Buscar por tipo">
 
-            <a class="btn btn--primary"
-               href="#rooms-heading">
+            <button class="btn btn--primary"
+                    type="button"
+                    data-search-type="rooms"
+                    aria-pressed="true">
               <span class="label-desktop">Busco habitación</span>
               <span class="label-mobile">Habitación</span>
-            </a>
+            </button>
 
-            <a class="btn btn--outline"
-               href="#roomies-heading">
+            <button class="btn btn--outline"
+                    type="button"
+                    data-search-type="roomies"
+                    aria-pressed="false">
               <span class="label-desktop">Busco roomie</span>
               <span class="label-mobile">Roomie</span>
-            </a>
+            </button>
           </div>
 
           <form class="search-panel__form"
-                action="index.html"
+                action="pages/rooms/search.html"
                 method="get"
                 role="search">
 
@@ -133,8 +137,8 @@
 
                 <input
                   id="ubicacion"
-                  name="ubicacion"
                   type="search"
+                  name="ubicacion"
                   placeholder="Universidad, distrito o zona"
                   required>
               </div>
@@ -172,7 +176,7 @@
           <div class="home-discovery__cards home-discovery__cards--people">
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--person">
                   <img src="img/profiles/lucia.png"
                        alt="Fotografía de Lucía">
@@ -185,7 +189,7 @@
             </article>
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--person">
                   <img src="img/profiles/diego.png"
                        alt="Fotografía de Diego">
@@ -198,7 +202,7 @@
             </article>
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--person">
                   <img src="img/profiles/mariana.png"
                        alt="Fotografía de Mariana">
@@ -223,7 +227,7 @@
           <div class="home-discovery__cards home-discovery__cards--rooms">
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--room">
                   <img src="img/rooms/habitacion-01.png"
                        alt="Habitación en San Miguel">
@@ -236,7 +240,7 @@
             </article>
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--room">
                   <img src="img/rooms/habitacion-02.png"
                        alt="Habitación amoblada en Miraflores">
@@ -249,7 +253,7 @@
             </article>
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--room">
                   <img src="img/rooms/habitacion-03.png"
                        alt="Habitación en Surco">
@@ -382,7 +386,7 @@
   <nav class="mobile-bottom-nav"
        aria-label="Navegación móvil">
 
-    <a href="index.html"
+    <a href="#home-title"
        aria-current="page"
        aria-label="Inicio">
       <img src="img/icons/Inicio.svg" alt="">
@@ -409,6 +413,8 @@
     </span>
 
   </nav>
+
+  <script src="js/landing.js" defer></script>
 
 </body>
 </html>

@@ -33,7 +33,7 @@
         <a href="../account/home.html">Inicio</a>
         <a class="site-nav__link--active" href="search.html" aria-current="page">Buscar roomies</a>
         <a href="../rooms/search.html">Habitaciones</a>
-        <a href="#">Mensajes</a>
+        <a href="messages.html">Mensajes</a>
       </nav>
 
       <div class="site-header__actions">
@@ -60,98 +60,59 @@
       <h1 class="roomies__title" id="roomies-title">Buscar roomies</h1>
       <p class="roomies__subtitle">Encuentra personas compatibles para compartir tu hogar.</p>
 
-      <form class="roomies__search" action="search.html">
+      <form class="roomies__search" action="search.html" role="search">
         <div class="form-field roomies__field">
           <label for="zona">Universidad, distrito o zona</label>
           <div class="roomies__input-wrap">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="zona" name="zona" type="text" value="PUCP, San Miguel" required>
+            <input id="zona" name="zona" type="search" autocomplete="off" placeholder="Ej. San Miguel o PUCP">
           </div>
         </div>
-        <a class="btn btn--primary roomies__submit" href="search.html">Buscar roomies</a>
+        <button class="btn btn--primary roomies__submit" type="submit">Buscar roomies</button>
+        <button class="btn btn--outline roomies__clear" type="button" id="roomies-clear">Limpiar</button>
       </form>
 
       <p class="roomies__meta">
-        Roomies recomendados · <span class="roomies__meta-desktop">Ordenar por compatibilidad</span><span class="roomies__meta-mobile">Compatibilidad primero</span>
+        <span id="roomies-results-count" aria-live="polite">3 perfiles disponibles</span>
       </p>
     </section>
 
-    <!-- Roomie recomendado -->
-    <section class="roomies__profile" aria-labelledby="profile-name">
-      <img class="roomies__avatar" src="../../img/profiles/lucia.png" alt="Foto de Lucía Mendoza">
-      <div class="roomies__profile-body">
-        <h2 class="roomies__name" id="profile-name">Lucía Mendoza</h2>
-        <p class="roomies__meta-line">23 años · Psicología · PUCP</p>
-        <p class="roomies__meta-line">Busca en Pueblo Libre o San Miguel</p>
-        <ul class="roomies__chips">
-          <li class="roomies__chip roomies__chip--dark">S/ 750–950</li>
-          <li class="roomies__chip">Ingreso en octubre</li>
-          <li class="roomies__chip">Perfil verificado</li>
+    <!-- Perfil destacado: datos compartidos con el detalle individual -->
+    <div class="roomies__feature" aria-label="Perfil destacado">
+      <section class="roomies__profile" aria-labelledby="profile-name">
+        <img class="roomies__avatar" src="../../img/profiles/lucia.png" alt="">
+        <div class="roomies__profile-body">
+          <h2 class="roomies__name" id="profile-name"></h2>
+          <p class="roomies__meta-line roomies__meta-line--identity"></p>
+          <p class="roomies__meta-line roomies__meta-line--locations"></p>
+          <ul class="roomies__chips roomies__chips--facts"></ul>
+          <a class="btn btn--outline roomies__profile-link" href="detail.html?id=1">Ver perfil</a>
+        </div>
+      </section>
+      <section class="roomies__about" aria-labelledby="about-title">
+        <h2 class="roomies__card-title" id="about-title">Acerca de mí</h2>
+        <p class="roomies__about-text"></p>
+        <ul class="roomies__chips roomies__chips--habits"></ul>
+        <a class="btn btn--primary roomies__message" href="contact.html?id=1">Enviar mensaje</a>
+      </section>
+      <section class="roomies__compat" aria-labelledby="compat-title">
+        <div class="roomies__compat-head">
+          <h2 class="roomies__card-title" id="compat-title">Compatibilidad</h2>
+          <p class="roomies__compat-total"></p>
+        </div>
+        <ul class="roomies__compat-list">
+          <li class="roomies__compat-item"><label>Horarios</label><span class="roomies__compat-value"></span><progress class="roomies__bar" value="0" max="100"></progress></li>
+          <li class="roomies__compat-item"><label>Orden y limpieza</label><span class="roomies__compat-value"></span><progress class="roomies__bar" value="0" max="100"></progress></li>
+          <li class="roomies__compat-item"><label>Vida social</label><span class="roomies__compat-value"></span><progress class="roomies__bar" value="0" max="100"></progress></li>
         </ul>
-      </div>
-    </section>
-
-    <!-- Acerca de mí -->
-    <section class="roomies__about" aria-labelledby="about-title">
-      <h2 class="roomies__card-title" id="about-title">Acerca de mí</h2>
-      <p class="roomies__about-text">Soy tranquila, ordenada y disfruto cocinar los fines de semana. Estudio por las tardes y trabajo remoto dos días. Busco compartir un hogar respetuoso, con acuerdos claros y buena comunicación.</p>
-      <ul class="roomies__chips">
-        <li class="roomies__chip roomies__chip--dark roomies__chip--first">Ordenada</li>
-        <li class="roomies__chip">No fuma</li>
-        <li class="roomies__chip">Sin mascotas</li>
-        <li class="roomies__chip roomies__chip--desktop">Visitas ocasionales</li>
-      </ul>
-      <!-- Destino de ejemplo: ajusta según tu User Flow -->
-      <a class="btn btn--primary roomies__message" href="#">Enviar Mensaje</a>
-    </section>
-
-    <!-- Compatibilidad -->
-    <section class="roomies__compat" aria-labelledby="compat-title">
-      <div class="roomies__compat-head">
-        <h2 class="roomies__card-title" id="compat-title">Compatibilidad</h2>
-        <p class="roomies__compat-total">91%</p>
-      </div>
-      <ul class="roomies__compat-list">
-        <li class="roomies__compat-item">
-          <label for="comp-horarios">Horarios</label>
-          <span class="roomies__compat-value">94%</span>
-          <progress class="roomies__bar" id="comp-horarios" value="94" max="100">94%</progress>
-        </li>
-        <li class="roomies__compat-item">
-          <label for="comp-orden">Orden y limpieza</label>
-          <span class="roomies__compat-value">88%</span>
-          <progress class="roomies__bar" id="comp-orden" value="88" max="100">88%</progress>
-        </li>
-        <li class="roomies__compat-item">
-          <label for="comp-social">Vida social</label>
-          <span class="roomies__compat-value">82%</span>
-          <progress class="roomies__bar" id="comp-social" value="82" max="100">82%</progress>
-        </li>
-      </ul>
-    </section>
+      </section>
+    </div>
 
     <!-- Otros roomies -->
-    <section class="roomies__others" aria-label="Otros roomies compatibles">
-      <article class="roomies__card">
-        <span class="roomies__initials" aria-hidden="true">MR</span>
-        <div class="roomies__card-body">
-          <h3 class="roomies__card-name">Mateo Ruiz</h3>
-          <p class="roomies__card-meta">25 años · Diseñador · Remoto</p>
-          <p class="roomies__match">86% compatible</p>
-        </div>
-        <a class="btn btn--outline roomies__view" href="#">Ver perfil</a>
-      </article>
-
-      <article class="roomies__card">
-        <span class="roomies__initials" aria-hidden="true">SC</span>
-        <div class="roomies__card-body">
-          <h3 class="roomies__card-name">Sofía Campos</h3>
-          <p class="roomies__card-meta">22 años · Administración · UL</p>
-          <p class="roomies__match">79% compatible</p>
-        </div>
-        <a class="btn btn--outline roomies__view" href="#">Ver perfil</a>
-      </article>
+    <section class="roomies__others" aria-label="Otros roomies compatibles" id="roomies-list">
     </section>
+
+    <p class="roomies__empty" id="roomies-empty" role="status" hidden>No encontramos perfiles para esa zona. Prueba con otra ubicación o limpia la búsqueda.</p>
 
   </main>
 
@@ -193,5 +154,8 @@
     <!-- Copia aquí los mismos <a><img></a> de la navegación inferior de pages/account/home.html (Buscar activo) -->
   </nav>
 
+  <script src="../../js/roomies-data.js" defer></script>
+  <script src="../../js/roomie-search.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
 </body>
 </html>
