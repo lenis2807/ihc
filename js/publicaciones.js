@@ -150,10 +150,21 @@ const buscarPublicacion = (id) =>
 const crearSolicitudesIniciales = () => {
   const publicaciones = obtenerPublicaciones();
   const destinos = publicaciones.length ? publicaciones : publicacionesIniciales;
-  return solicitantesDemo.map((s, i) => ({
-    ...s,
-    idPublicacion: destinos[i % destinos.length].id,
-  }));
+  const estados = ["revision", "visita", "revision"];
+
+  // Cada publicación recibe 3 interesados de ejemplo, todos pendientes
+  return destinos.flatMap((p, i) =>
+    [0, 1, 2].map((k) => {
+      const s = solicitantesDemo[(i + k) % solicitantesDemo.length];
+      return {
+        ...s,
+        id: p.id * 10 + k,
+        idPublicacion: p.id,
+        estado: estados[k],
+        visita: estados[k] === "visita" ? "2026-12-05T17:30" : "",
+      };
+    })
+  );
 };
 
 const obtenerSolicitudes = () =>
@@ -386,8 +397,8 @@ const crearHtmlTarjeta = (p) => `
       <strong>${p.titulo}</strong>
       <span class="ml-card__price">S/ ${p.precio} / mes</span>
       <div class="ml-card__meta">
-        <span class="ml-status ml-status--${p.estado}">${p.estado === "publicado" ? "Publicado" : "Borrador"}</span>
-        <small>${p.estado === "publicado" ? p.vistas + " vistas" : "— vistas"}</small>
+      <span class="ml-status ml-status--${p.estado}">${p.estado === "publicado" ? "Publicado" : p.estado === "ocupada" ? "Ocupada" : "Borrador"}</span>
+      <small>${p.estado === "publicado" ? p.vistas + " vistas" : "— vistas"}</small>
       </div>
     </div>
     <details class="ml-kebab">
@@ -502,7 +513,7 @@ const mostrarEdicion = () => {
     casilla.checked = p.reglas.includes(casilla.value);
   });
 
-  escribir("#ed-subtitulo", `${p.estado === "publicado" ? "Publicado" : "Borrador"} · ${p.vistas} vistas`);
+  escribir("#ed-subtitulo", `${p.estado === "publicado" ? "Publicado" : p.estado === "ocupada" ? "Ocupada" : "Borrador"} · ${p.vistas} vistas`);
   botonPausar.textContent = p.estado === "publicado" ? "Pausar anuncio" : "Reanudar anuncio";
   escribir("#ed-mensaje", "Los cambios se guardan como borrador.");
 };
@@ -530,7 +541,7 @@ const guardarEdicion = (e) => {
     descripcion: document.querySelector("#ed-descripcion").value,
     direccion: document.querySelector("#ed-direccion").value,
     disponible: document.querySelector("#ed-disponible").value,
-    estado: document.querySelector("#ed-activo").checked ? "publicado" : "borrador",
+    estado: actual.estado === "ocupada" ? "ocupada" : (document.querySelector("#ed-activo").checked ? "publicado" : "borrador"),
     servicios: [...document.querySelectorAll('input[name="servicios"]:checked')].map((c) => c.value),
     reglas: [...document.querySelectorAll('input[name="reglas"]:checked')].map((c) => c.value),
     imagen: fotoEdicion || actual.imagen,
@@ -573,9 +584,31 @@ const crearHtmlSolicitud = (s) => {
         <small>${s.nombre} · ${formatearFecha(s.fecha)}</small>
       </div>
       <span class="rh-badge rh-badge--${s.estado}">${estadosSolicitud[s.estado]}</span>
+    ${["pendiente", "revision"].includes(s.estado)
+      ? `<button type="button" class="btn btn--ghost" data-cancelar="${s.id}">Cancelar</button>`
+      : ""}
       <span class="rh-row__chev" aria-hidden="true">›</span>
     </a>`;
 };
+const cancelarSolicitud = (idSolicitud) => {
+  const todas = obtenerSolicitudes();
+  const objetivo = todas.find((s) => s.id === idSolicitud);
+  if (!objetivo || !["pendiente", "revision"].includes(objetivo.estado)) return;
+
+  guardarDatos(
+    CLAVE_SOLICITUDES,
+    todas.map((s) => (s.id === idSolicitud ? { ...s, estado: "cancelada" } : s))
+  );
+  location.reload();
+};
+
+document.addEventListener("click", (e) => {
+  const boton = e.target.closest("[data-cancelar]");
+  if (!boton) return;
+  e.preventDefault();
+  e.stopPropagation();
+  cancelarSolicitud(Number(boton.dataset.cancelar));
+});
 
 const mostrarProximaVisita = (lista) => {
   const proxima = lista
@@ -671,10 +704,18 @@ const mostrarInteresados = () => {
     : `<p class="ca-empty">Aún no hay interesados.</p>`;
 };
 
-const celdaDecision = (s) =>
-  s.estado === "aceptada"
-    ? `<span class="rh-badge rh-badge--aceptada">Elegido</span>`
-    : `<button type="button" class="btn btn--primary" data-elegir="${s.id}">Elegir roomie</button>`;
+const celdaDecision = (s) => {
+  const ocupada = publicacionOcupada(s.idPublicacion);
+  if (s.estado === "aceptada")
+    return `<span class="rh-badge rh-badge--aceptada">Elegido</span>`;
+  if (s.estado === "rechazada")
+    return `<span class="rh-badge rh-badge--rechazada">Rechazada</span>`;
+  if (ocupada)
+    return `<span class="rh-badge">Habitación ocupada</span>`;
+  return `
+    <button type="button" class="btn btn--primary" data-elegir="${s.id}">Elegir roomie</button>
+    <button type="button" class="btn btn--ghost" data-rechazar="${s.id}">Rechazar</button>`;
+};
 
 const mostrarTabla = () => {
   const elegidos = obtenerInteresados().filter((s) => seleccionados.includes(s.id));
@@ -732,11 +773,26 @@ const cambiarSeleccion = (e) => {
   mostrarInteresados();
   mostrarTabla();
 };
+const publicacionOcupada = (id) => {
+  const p = buscarPublicacion(id);
+  return !!p && p.estado === "ocupada";
+};
 
+const marcarOcupada = (id) => {
+  const lista = obtenerPublicaciones().map((p) =>
+    p.id === id ? { ...p, estado: "ocupada" } : p
+  );
+  guardarDatos("shareroom_lista_publicaciones", lista);
+};
 const elegirRoomie = (idSolicitud) => {
   const todas = obtenerSolicitudes();
   const elegida = todas.find((s) => s.id === idSolicitud);
   if (!elegida) return;
+  if (publicacionOcupada(elegida.idPublicacion)) {
+    mostrarAviso("Esta habitación ya está ocupada.");
+    return;
+  }
+  if (!confirm(`¿Confirmas a ${elegida.nombre} como roomie? La habitación quedará ocupada.`)) return;
 
   const solicitudes = todas.map((s) => {
     if (s.idPublicacion !== elegida.idPublicacion || s.estado === "cancelada") return s;
@@ -744,9 +800,52 @@ const elegirRoomie = (idSolicitud) => {
   });
 
   guardarDatos(CLAVE_SOLICITUDES, solicitudes);
+  marcarOcupada(elegida.idPublicacion);
   mostrarInteresados();
   mostrarTabla();
   mostrarAviso(`Elegiste a ${elegida.nombre} como roomie.`);
+};
+
+const rechazarSolicitud = (idSolicitud) => {
+  const todas = obtenerSolicitudes();
+  const objetivo = todas.find((s) => s.id === idSolicitud);
+  if (!objetivo || objetivo.estado === "cancelada" || objetivo.estado === "aceptada") return;
+
+  const deshacerDecision = (idSolicitud) => {
+    const todas = obtenerSolicitudes();
+    const objetivo = todas.find((s) => s.id === idSolicitud);
+    if (!objetivo || objetivo.estado === "cancelada") return;
+
+    guardarDatos(
+      CLAVE_SOLICITUDES,
+      todas.map((s) => (s.id === idSolicitud ? { ...s, estado: "revision" } : s))
+    );
+    mostrarInteresados();
+    mostrarTabla();
+    mostrarAviso(`${objetivo.nombre} volvió a En revisión.`);
+  };
+
+  guardarDatos(
+    CLAVE_SOLICITUDES,
+    todas.map((s) => (s.id === idSolicitud ? { ...s, estado: "rechazada" } : s))
+  );
+  mostrarInteresados();
+  mostrarTabla();
+  mostrarAviso(`Rechazaste a ${objetivo.nombre}.`);
+};
+
+const deshacerDecision = (idSolicitud) => {
+  const todas = obtenerSolicitudes();
+  const objetivo = todas.find((s) => s.id === idSolicitud);
+  if (!objetivo || objetivo.estado === "cancelada") return;
+
+  guardarDatos(
+    CLAVE_SOLICITUDES,
+    todas.map((s) => (s.id === idSolicitud ? { ...s, estado: "revision" } : s))
+  );
+  mostrarInteresados();
+  mostrarTabla();
+  mostrarAviso(`${objetivo.nombre} volvió a En revisión.`);
 };
 
 const accionTabla = (e) => {
@@ -756,6 +855,18 @@ const accionTabla = (e) => {
     seleccionados = seleccionados.filter((x) => x !== id);
     mostrarInteresados();
     mostrarTabla();
+    return;
+  }
+
+  const rechazar = e.target.closest("[data-rechazar]");
+  if (rechazar) {
+    rechazarSolicitud(Number(rechazar.dataset.rechazar));
+    return;
+  }
+
+  const deshacer = e.target.closest("[data-deshacer]");
+  if (deshacer) {
+    deshacerDecision(Number(deshacer.dataset.deshacer));
     return;
   }
 
@@ -817,3 +928,4 @@ if (listaInteresados) {
   tablaComparacion.addEventListener("click", accionTabla);
   botonContactar.addEventListener("click", contactarSeleccionados);
 }
+
