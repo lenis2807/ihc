@@ -1689,7 +1689,7 @@ h1, h2, h3, p {
     }
 
     .recovery-benefits li::before {
-        content: "Ô£ô";
+        content: "✓";
 
         display: grid;
         place-items: center;
@@ -7520,4 +7520,72 @@ label.ml-photo__add:hover { background: #eafaf7; }
 }
 .btn--ghost:hover {
   background: #fde8e8;
+}
+
+/* =====================================
+   TB4 - CORRECCIÓN DE RECUPERACIÓN
+   DISTRIBUCIÓN RESPONSIVE
+===================================== */
+
+/* Evitar que el formulario desborde */
+.recovery-page .recovery-request {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Evitar que el texto de la izquierda se comprima */
+.recovery-page .recovery-intro {
+    min-width: 0;
+}
+
+/* Distribución desktop */
+@media (min-width: 768px) {
+
+    /* Contenedor directo del formulario */
+    .recovery-page :has(> #recovery-request) {
+        display: grid;
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 48px;
+    }
+
+    /* Columna izquierda */
+    .recovery-page .recovery-intro {
+        grid-column: 1;
+        min-width: 0;
+    }
+
+    /* Columna derecha */
+    .recovery-page .recovery-request {
+        grid-column: 2;
+        justify-self: center;
+        width: 100%;
+        max-width: 560px;
+    }
+
+    /* Tarjeta de confirmación */
+    .recovery-page #recovery-confirmation {
+        grid-column: 2;
+        justify-self: center;
+        width: 100%;
+        max-width: 560px;
+    }
+}
+
+/* Versión móvil */
+@media (max-width: 767px) {
+
+    .recovery-page :has(> #recovery-request) {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .recovery-page .recovery-request {
+        width: 100%;
+        max-width: 100%;
+    }
 }
