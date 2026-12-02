@@ -10,7 +10,10 @@ if (contactRoom) {
   const labels = window.SHAREROOM_ROOM_LABELS || { features: {}, rules: {} };
   const detailHref = `detail.html?id=${encodeURIComponent(contactRoom.id)}`;
   const formatPrice = (amount) => `S/ ${amount.toLocaleString("en-US")}`;
-  const photos = contactRoom.photos.map((file) => `../../img/rooms/${file}`);
+  const imagePath = (file) => file.startsWith("data:image/")
+    ? file
+    : `../../img/rooms/${file}`;
+  const photos = contactRoom.photos.map(imagePath);
 
   setText(".contact__crumbs a[href^='detail.html']", contactRoom.district);
   const backLink = document.querySelector(".contact__crumbs a[href^='detail.html']");
@@ -43,9 +46,40 @@ if (contactRoom) {
       photo.style.display = "none";
     }
   });
-  const sendLink = document.querySelector(".contact__submit");
-  if (sendLink) sendLink.href = detailHref;
   const form = document.querySelector(".contact__form");
-  if (form) form.action = detailHref;
+  const status = document.querySelector(".contact__sent");
+  if (form && status) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      try {
+        const key = "shareroom_room_contact_messages";
+        const messages = leerDatos(key, []);
+        if (!Array.isArray(messages)) {
+          throw new Error("El historial de mensajes tiene un formato inválido.");
+        }
+        messages.push({
+          id: window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          roomId: contactRoom.id,
+          roomTitle: contactRoom.title,
+          owner: contactRoom.owner,
+          name: form.elements.namedItem("nombre").value.trim(),
+          email: form.elements.namedItem("correo").value.trim(),
+          phone: form.elements.namedItem("telefono").value.trim(),
+          subject: form.elements.namedItem("asunto").value.trim(),
+          message: form.elements.namedItem("mensaje").value.trim(),
+          createdAt: new Date().toISOString()
+        });
+        guardarDatos(key, messages);
+        document.querySelector(".contact").classList.add("contact--sent");
+        status.textContent = "Mensaje de prueba guardado en este navegador. No se envió al propietario.";
+      } catch (error) {
+        document.querySelector(".contact").classList.add("contact--sent");
+        status.setAttribute("role", "alert");
+        status.textContent = error.message || "No se pudo guardar el mensaje en este navegador.";
+      }
+    });
+  }
   document.title = `Contactar · ${contactRoom.title} | ShareRoom`;
 }

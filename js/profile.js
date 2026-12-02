@@ -12,6 +12,7 @@ const SESION_PERFIL_KEY = "shareroom_sesion";
 // Formularios de las dos pantallas
 const formCrearPerfil = document.querySelector("#formulario-perfil");
 const formEditarPerfil = document.querySelector("#formulario-editar-perfil");
+let fotoPerfilPendiente = null;
 
 // Obtener el usuario que inició sesión
 const obtenerSesionPerfil = () => {
@@ -47,6 +48,22 @@ const guardarPerfilActual = (correo, perfil) => {
 const leerCampo = (formulario, nombre) => {
     const campo = formulario.elements.namedItem(nombre);
     return campo ? campo.value.trim() : "";
+};
+
+const renderizarAvataresEditarPerfil = (iniciales, foto) => {
+    document.querySelectorAll(".profile-settings__avatar").forEach((avatar) => {
+        const image = avatar.querySelector("[data-profile-photo]");
+        const initials = avatar.querySelector("[data-profile-initials]");
+        if (initials) {
+            initials.textContent = iniciales || "SR";
+            initials.hidden = Boolean(foto);
+        }
+        if (image) {
+            image.hidden = !foto;
+            if (foto) image.src = foto;
+            else image.removeAttribute("src");
+        }
+    });
 };
 
 // Leer todas las casillas seleccionadas
@@ -285,6 +302,7 @@ const cargarEditarPerfil = () => {
         distritos: "",
         presupuesto: ""
     };
+    fotoPerfilPendiente = null;
 
     asignarCampo(formEditarPerfil, "nombre", datos.nombre);
     asignarCampo(formEditarPerfil, "apellidos", datos.apellidos);
@@ -346,12 +364,7 @@ const cargarEditarPerfil = () => {
 
     if (nombreSidebar) nombreSidebar.textContent = nombreCompleto;
 
-    document.querySelectorAll(".profile-settings__avatar")
-        .forEach((avatar) => {
-            const estado = avatar.querySelector(".profile-settings__status");
-            avatar.textContent = iniciales || "SR";
-            if (estado) avatar.appendChild(estado);
-        });
+    renderizarAvataresEditarPerfil(iniciales || "SR", datos.fotoPerfil || "");
 };
 
 // Guardar los cambios realizados en la pantalla Mi perfil
@@ -387,29 +400,41 @@ const guardarEditarPerfil = (event) => {
             .namedItem("perfil_visible").checked,
         solo_verificados: formEditarPerfil.elements
             .namedItem("solo_verificados").checked,
+        fotoPerfil: fotoPerfilPendiente === null
+            ? anterior?.fotoPerfil || ""
+            : fotoPerfilPendiente,
         actualizado: new Date().toISOString()
     };
 
-    guardarPerfilActual(sesion.correo, perfil);
+    try {
+        guardarPerfilActual(sesion.correo, perfil);
 
-    // Actualizar también el teléfono del usuario
-    const usuarios = leerDatos(USUARIOS_PERFIL_KEY, []);
-    const usuario = usuarios.find(
-        (item) => item.correo === sesion.correo
-    );
+        const usuarios = leerDatos(USUARIOS_PERFIL_KEY, []);
+        const usuario = usuarios.find(
+            (item) => item.correo === sesion.correo
+        );
 
-    if (usuario) {
-        usuario.telefono = leerCampo(formEditarPerfil, "telefono");
-        guardarDatos(USUARIOS_PERFIL_KEY, usuarios);
+        if (usuario) {
+            usuario.telefono = leerCampo(formEditarPerfil, "telefono");
+            guardarDatos(USUARIOS_PERFIL_KEY, usuarios);
+        }
+
+        sessionStorage.setItem(
+            SESION_PERFIL_KEY,
+            JSON.stringify({
+                ...sesion,
+                nombre: `${perfil.nombre} ${perfil.apellidos}`.trim()
+            })
+        );
+    } catch (error) {
+        const mensaje = document.querySelector("#mensaje-editar-perfil");
+        if (mensaje) {
+            mensaje.textContent = error.message || "No se pudieron guardar los cambios.";
+            mensaje.hidden = false;
+            mensaje.classList.add("profile-save-message--error");
+        }
+        return;
     }
-
-    sessionStorage.setItem(
-        SESION_PERFIL_KEY,
-        JSON.stringify({
-            ...sesion,
-            nombre: `${perfil.nombre} ${perfil.apellidos}`.trim()
-        })
-    );
 
     const mensaje = document.querySelector("#mensaje-editar-perfil");
 
@@ -451,4 +476,52 @@ if (formEditarPerfil) {
     cargarEditarPerfil();
 
     formEditarPerfil.addEventListener("submit", guardarEditarPerfil);
+
+    const photoInput = formEditarPerfil.querySelector("#foto-perfil");
+    const removePhotoButton = document.querySelector("#eliminar-foto-perfil");
+    const photoMessage = document.querySelector("#mensaje-editar-perfil");
+    const showPhotoMessage = (message, isError = false) => {
+        if (!photoMessage) return;
+        photoMessage.textContent = message;
+        photoMessage.hidden = false;
+        photoMessage.classList.toggle("profile-save-message--error", isError);
+    };
+    const updateAvatarFromForm = (photo) => {
+        const nombre = leerCampo(formEditarPerfil, "nombre");
+        const apellidos = leerCampo(formEditarPerfil, "apellidos");
+        const initials = (nombre.charAt(0) + apellidos.charAt(0)).toUpperCase();
+        renderizarAvataresEditarPerfil(initials || "SR", photo);
+    };
+
+    photoInput?.addEventListener("change", () => {
+        const file = photoInput.files?.[0];
+        if (!file) return;
+        if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 1024 * 1024) {
+            photoInput.value = "";
+            showPhotoMessage("Elige una imagen JPG o PNG de máximo 1 MB.", true);
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.addEventListener("load", () => {
+            if (typeof reader.result !== "string") {
+                showPhotoMessage("No se pudo leer la imagen seleccionada.", true);
+                return;
+            }
+            fotoPerfilPendiente = reader.result;
+            updateAvatarFromForm(fotoPerfilPendiente);
+            showPhotoMessage("Vista previa lista. Guarda los cambios para conservar la foto.");
+        });
+        reader.addEventListener("error", () => {
+            showPhotoMessage("No se pudo leer la imagen seleccionada.", true);
+        });
+        reader.readAsDataURL(file);
+    });
+
+    removePhotoButton?.addEventListener("click", () => {
+        fotoPerfilPendiente = "";
+        if (photoInput) photoInput.value = "";
+        updateAvatarFromForm("");
+        showPhotoMessage("Foto eliminada. Guarda los cambios para aplicar el cambio.");
+    });
 }

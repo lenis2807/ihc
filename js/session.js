@@ -65,7 +65,8 @@ const mostrarUsuario = (sesion) => {
 };
 
 // Cerrar sesión
-const cerrarSesion = () => {
+const cerrarSesion = (event) => {
+    event.preventDefault();
     sessionStorage.removeItem("shareroom_sesion");
 
     window.location.replace("../auth/login.html");
@@ -77,14 +78,7 @@ const sesionActual = comprobarSesion();
 if (sesionActual) {
     mostrarUsuario(sesionActual);
 
-    const botonSalir = document.querySelector(
-        "#cerrar-sesion"
-    );
-
-    if (botonSalir) {
-        botonSalir.addEventListener(
-            "click",
-            cerrarSesion
-        );
-    }
+    document.querySelectorAll("[data-logout]").forEach((control) => {
+        control.addEventListener("click", cerrarSesion);
+    });
 }

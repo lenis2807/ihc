@@ -90,3 +90,102 @@ window.SHAREROOM_ROOMS = [
     ratingCount: 6
   }
 ];
+
+const habitacionesDemo = window.SHAREROOM_ROOMS;
+
+window.SHAREROOM_REFRESH_LOCAL_ROOMS = () => {
+  try {
+    const saved = window.localStorage.getItem("shareroom_lista_publicaciones");
+    if (saved === null) {
+      window.SHAREROOM_ROOMS = habitacionesDemo;
+      return;
+    }
+
+    const publications = JSON.parse(saved);
+    if (!Array.isArray(publications)) {
+      throw new Error("Las publicaciones locales no tienen el formato esperado.");
+    }
+
+    const normalize = (value) => String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("es");
+    const features = new Map([
+      ["wifi", "wifi"],
+      ["amoblado", "amoblado"],
+      ["amoblada", "amoblado"],
+      ["bano propio", "bano-propio"],
+      ["cocina", "cocina"],
+      ["lavanderia", "lavanderia"]
+    ]);
+    const rules = new Map([
+      ["no fumar", "no-fumar"],
+      ["sin fiestas", "sin-fiestas"],
+      ["mascotas", "mascotas-conversar"],
+      ["mascotas a conversar", "mascotas-conversar"],
+      ["limpieza semanal", "limpieza-semanal"]
+    ]);
+
+    const userRooms = publications
+      .filter((publication) => publication && typeof publication === "object")
+      .filter((publication) => publication.publicadaPorUsuario && publication.estado === "publicado")
+      .filter((publication) =>
+        publication.id !== undefined &&
+        typeof publication.titulo === "string" &&
+        typeof publication.distrito === "string" &&
+        Number.isFinite(Number(publication.precio)) &&
+        Number(publication.precio) > 0
+      )
+      .map((publication) => {
+        const photo = typeof publication.imagen === "string" && publication.imagen
+          ? publication.imagen
+          : "habitacion-01.png";
+        const isDataUrl = photo.startsWith("data:image/");
+        const image = isDataUrl ? photo : photo.split("/").pop();
+        const services = Array.isArray(publication.servicios) ? publication.servicios : [];
+        const roomRules = Array.isArray(publication.reglas) ? publication.reglas : [];
+        const normalizedFeatures = services.map((item) => features.get(normalize(item)) || normalize(item));
+        const normalizedRules = roomRules.map((item) => rules.get(normalize(item)) || normalize(item));
+        const normalizedType = normalize(publication.tipo);
+        const type = normalizedType.includes("minidepartamento")
+          ? "minidepartamento"
+          : normalizedType.includes("compart")
+            ? "compartida"
+            : "privada";
+        const address = publication.direccion || publication.distrito;
+
+        return {
+          id: `publication-${publication.id}`,
+          title: publication.titulo,
+          district: publication.distrito,
+          location: publication.distrito,
+          nearby: `Cerca de ${publication.universidad || "universidades"}`,
+          cardReference: address,
+          detailLocation: address,
+          address,
+          price: Number(publication.precio),
+          image,
+          type,
+          features: normalizedFeatures,
+          services: normalizedFeatures,
+          amenities: services,
+          rules: normalizedRules,
+          description: publication.descripcion || "",
+          owner: publication.propietario || "Anfitrión de ShareRoom",
+          ownerStatus: "Anuncio guardado en este navegador",
+          available: publication.disponible || "",
+          guarantee: Number(publication.precio),
+          photos: [image],
+          rating: 0,
+          ratingCount: 0
+        };
+      });
+
+    window.SHAREROOM_ROOMS = [...habitacionesDemo, ...userRooms];
+  } catch (error) {
+    console.error("No se pudieron cargar las publicaciones locales en la búsqueda:", error);
+    window.SHAREROOM_ROOMS = habitacionesDemo;
+  }
+};
+
+window.SHAREROOM_REFRESH_LOCAL_ROOMS();

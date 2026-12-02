@@ -15,6 +15,7 @@ if (roomSearchForm && roomFiltersForm) {
   const resultTitle = document.querySelector("#results-title .label-desktop");
   const mobileResultTitle = document.querySelector("#results-title .label-mobile");
   const emptyMessage = document.querySelector(".results__empty p");
+  const emptyState = document.querySelector(".results__empty");
   const filtersToggle = document.querySelector(".room-search__filters-toggle");
   const filtersClose = roomFiltersForm.querySelector(".filters__close");
   const filtersPanel = roomFiltersForm.closest(".filters");
@@ -48,11 +49,11 @@ if (roomSearchForm && roomFiltersForm) {
   };
 
   const cardTemplate = document.querySelector("#room-card-template");
-  const emptyState = resultsList.querySelector(".results__empty");
+  const emptyStateCard = resultsList.querySelector(".results__empty");
   rooms.forEach((room) => {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
     card.dataset.roomId = room.id;
-    resultsList.insertBefore(card, emptyState);
+    resultsList.insertBefore(card, emptyStateCard);
   });
   const resultCards = Array.from(document.querySelectorAll(".results__list .room-card"));
   resultCards.forEach((card) => {
@@ -74,7 +75,9 @@ if (roomSearchForm && roomFiltersForm) {
 
     if (cardLink) cardLink.href = `detail.html?id=${encodeURIComponent(room.id)}`;
     if (image) {
-      image.src = `../../img/rooms/${room.image}`;
+      image.src = room.image.startsWith("data:image/")
+        ? room.image
+        : `../../img/rooms/${room.image}`;
       image.alt = room.title;
     }
     card.querySelector(".room-card__title").textContent = room.title;
@@ -115,8 +118,10 @@ if (roomSearchForm && roomFiltersForm) {
   const readBudget = () => {
     const min = minBudgetInput.value === "" ? 0 : Number(minBudgetInput.value);
     const max = maxBudgetInput.value === "" ? Infinity : Number(maxBudgetInput.value);
-    if (!Number.isFinite(min) || min < 0 || max < 0 || max < min) return null;
-    return { min, max };
+    if (!Number.isFinite(min) || min < 0 || (max !== Infinity && (!Number.isFinite(max) || max < 0))) {
+      return { valid: false, min, max };
+    }
+    return { valid: min <= max, min, max };
   };
 
   const renderResults = () => {
@@ -125,7 +130,7 @@ if (roomSearchForm && roomFiltersForm) {
     const types = selectedValues("tipo");
     const services = selectedValues("servicios");
     const rules = selectedValues("convivencia");
-    const validBudget = Boolean(budget);
+    const validBudget = budget.valid;
     budgetField.classList.toggle("form-field--error", !validBudget);
 
     const shown = resultCards.filter((card) => {
@@ -143,6 +148,7 @@ if (roomSearchForm && roomFiltersForm) {
 
     resultCards.forEach((card) => { card.hidden = !shown.includes(card); });
     results.classList.toggle("results--empty", shown.length === 0);
+    emptyState.hidden = shown.length > 0;
     resultCount.textContent = String(shown.length);
     resultTitle.textContent = query ? `Habitaciones para “${locationInput.value.trim()}”` : "Habitaciones disponibles";
     mobileResultTitle.textContent = query ? `${shown.length} resultados` : `${shown.length} habitaciones`;
@@ -150,6 +156,32 @@ if (roomSearchForm && roomFiltersForm) {
     emptyMessage.textContent = query
       ? "Prueba otra ubicación o modifica el presupuesto y los filtros."
       : "Prueba modificando el presupuesto, el tipo de habitación, los servicios o la convivencia.";
+
+    const visibleRoomIds = new Set(shown.map((card) => card.dataset.roomId));
+    const visibleRooms = rooms.filter((room) => visibleRoomIds.has(room.id));
+    const mapTitle = document.querySelector(".map__title");
+    const mapZones = document.querySelector(".map__zones");
+    const mapPrices = document.querySelector(".map__prices");
+
+    if (mapTitle) {
+      mapTitle.textContent = `Vista de mapa · ${visibleRooms.length} ubicaciones de ejemplo`;
+    }
+    if (mapZones) {
+      mapZones.textContent = visibleRooms.length
+        ? Array.from(new Set(visibleRooms.map((room) => room.district))).join(" · ")
+        : "No hay ubicaciones para mostrar";
+    }
+    if (mapPrices) {
+      mapPrices.replaceChildren(...visibleRooms.map((room) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.className = "chip";
+        link.href = `detail.html?id=${encodeURIComponent(room.id)}`;
+        link.textContent = `S/ ${room.price.toLocaleString("en-US")}`;
+        item.append(link);
+        return item;
+      }));
+    }
   };
 
   roomSearchForm.addEventListener("submit", (event) => {
@@ -174,7 +206,7 @@ if (roomSearchForm && roomFiltersForm) {
   maxBudgetInput.addEventListener("input", renderResults);
   roomFiltersForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (readBudget()) {
+    if (readBudget().valid) {
       renderResults();
       closeFilters();
     }

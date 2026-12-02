@@ -67,8 +67,7 @@
                 <!-- Favoritos: próxima pantalla -->
                 <a href="favorites.html" aria-label="Favoritos">
                 <span class="member-header__icon"
-                    aria-label="Favoritos, próximamente"
-                    aria-disabled="true">
+                    aria-label="Favoritos">
                     <svg viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -84,8 +83,7 @@
                 <!-- Notificaciones -->
                 <a href="notifications.html" aria-label="Notificaciones">
                 <span class="member-header__icon"
-                    aria-label="Notificaciones, próximamente"
-                    aria-disabled="true">
+                    aria-label="Notificaciones">
                     <img src="../../img/icons/notificaciones.svg"
                         alt="">
                 </span>
@@ -113,12 +111,12 @@
             </div>
 
             <!-- Notificaciones en móvil -->
-            <span class="site-header__mobile-alert"
-                aria-label="Notificaciones, próximamente"
-                aria-disabled="true">
+            <a class="site-header__mobile-alert"
+                href="notifications.html"
+                aria-label="Notificaciones">
                 <img src="../../img/icons/notificaciones.svg"
                     alt="">
-            </span>
+            </a>
 
         </div>
     </header>
@@ -149,6 +147,10 @@
             Conecta con personas compatibles y espacios
             verificados cerca de tu universidad.
           </p>
+          <a class="btn btn--outline home-hero__listings-link"
+             href="my-listings.html">
+            Ver mis publicaciones
+          </a>
         </div>
 
         <div class="search-panel">
@@ -342,25 +344,40 @@
             de convivencia estás buscando.
           </p>
 
-          <div class="assistant-panel__controls">
-            <div class="form-field">
-              <label for="consulta">Tu consulta</label>
-              <input
-                id="consulta"
-                name="consulta"
-                type="text"
-                placeholder="Busco una habitación cerca de mi universidad"
-                disabled
-              >
-            </div>
 
-            <button class="btn btn--primary"
-                    type="button"
-                    disabled>
-              Enviar
-            </button>
-          </div>
-        </div>
+<div class="assistant-panel__controls">
+  <div class="form-field">
+    <label for="consulta">Tu consulta</label>
+    <input
+      id="consulta"
+      name="consulta"
+      type="text"
+      placeholder="Busco una habitación cerca de mi universidad"
+      disabled
+    >
+  </div>
+
+  <div class="assistant-panel__actions">
+    <button
+      class="btn btn--secondary"
+      id="boton-microfono"
+      type="button"
+      disabled
+      aria-label="Activar micrófono"
+      title="Hablar"
+    >
+      <i class="fa-solid fa-microphone"></i>
+    </button>
+
+    <button
+      class="btn btn--primary"
+      type="button"
+      disabled
+    >
+      Enviar
+    </button>
+  </div>
+</div>
       </div>
     </section>
   </main>
@@ -454,11 +471,10 @@
              alt="">
     </a>
 
-    <span aria-label="Mensajes, próximamente"
-          aria-disabled="true">
+    <a href="../roomies/messages.html" aria-label="Mensajes">
         <img src="../../img/icons/mensajes.svg"
              alt="">
-    </span>
+    </a>
     
     <a href="profile.html"
       aria-label="Mi perfil">
@@ -468,8 +484,12 @@
 
 
 </nav>
+  <script src="../../js/localstorage.js" defer></script>
+  <script src="../../js/rooms-data.js" defer></script>
   <script src="../../js/session.js" defer></script>
   <script src="../../js/home.js" defer></script>
   <script src="../../js/mobile-nav.js" defer></script>
+  <script src="../../js/room-store.js" defer></script>
+  <script src="../../js/agent.js" defer></script>
 </body>
 </html>

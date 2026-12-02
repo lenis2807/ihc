@@ -16,11 +16,11 @@
 <body class="visits-page" data-page="visits">
   <header class="site-header member-header">
     <div class="site-header__inner">
-      <a class="site-logo" href="../account/home.html" aria-label="ShareRoom, ir al inicio">
+      <a class="site-logo" href="../../index.html" aria-label="ShareRoom, ir al inicio">
         <span class="site-logo__symbol" aria-hidden="true">SR</span><span>ShareRoom</span>
       </a>
       <nav class="site-nav" aria-label="Navegación principal">
-        <a href="../account/home.html">Inicio</a>
+        <a href="../../index.html">Inicio</a>
         <a href="search.html">Habitaciones</a>
         <a href="../account/favorites.html">Favoritos</a>
         <a href="../account/notifications.html">Notificaciones</a>
@@ -46,7 +46,6 @@
       </div>
       <a class="btn btn--primary" href="search.html">Buscar habitaciones</a>
     </div>
-    <p class="visits__local-note">Los cambios y avisos al anfitrión se registran solo en el almacenamiento local de este navegador.</p>
     <p class="visits__status" data-visits-status role="status" aria-live="polite"></p>
     <section class="visits__list" data-visits-list aria-label="Visitas registradas">
       <p class="app-message">Cargando tus visitas...</p>
@@ -54,11 +53,12 @@
   </main>
 
   <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
-    <a href="../account/home.html" aria-label="Inicio"><img src="../../img/icons/Inicio.svg" alt=""></a>
+    <a href="../../index.html" aria-label="Inicio"><img src="../../img/icons/Inicio.svg" alt=""></a>
     <a href="search.html" aria-label="Buscar habitaciones"><img src="../../img/icons/buscar.svg" alt=""></a>
     <a href="../account/favorites.html" aria-label="Favoritos">♡</a>
     <a href="visits.html" aria-current="page" aria-label="Mis visitas">◷</a>
     <a href="../account/profile.html" aria-label="Perfil"><img src="../../img/icons/perfil.svg" alt=""></a>
   </nav>
+  <div class="subscription-toast" id="visits-toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

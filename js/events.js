@@ -419,6 +419,11 @@
   }
 
   function makeFavoriteCard(room) {
+    const labels = window.SHAREROOM_ROOM_LABELS || { features: {} };
+    const amenities = room.amenities || (room.features || []).map(
+      (feature) => labels.features[feature] || feature
+    );
+    const nearby = room.nearby || room.cardReference || room.detailLocation || "";
     const article = make("article", "saved-room");
     const link = make("a", "saved-room__link");
     link.href = `../rooms/detail.html?id=${encodeURIComponent(room.id)}`;
@@ -428,8 +433,8 @@
     const details = make("span");
     details.append(
       make("strong", "", room.title),
-      make("small", "", `${room.district} · ${room.nearby}`),
-      make("small", "", room.amenities.join(" · ")),
+      make("small", "", `${room.district} · ${nearby}`),
+      make("small", "", amenities.join(" · ")),
       make("b", "", `${formatPrice(room.price)} al mes`)
     );
     link.append(image, details);
@@ -510,6 +515,19 @@
     return article;
   }
 
+  let visitsToastTimer;
+
+  function showVisitsToast(message) {
+    const toast = document.querySelector("#visits-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    window.clearTimeout(visitsToastTimer);
+    visitsToastTimer = window.setTimeout(() => {
+      toast.hidden = true;
+    }, 4000);
+  }
+
   function renderVisits() {
     const list = document.querySelector("[data-visits-list]");
     const visits = store.getVisits();
@@ -526,7 +544,8 @@
       event.preventDefault();
       try {
         store.rescheduleVisit(form.dataset.rescheduleVisit, form.elements.slot.value);
-        setMessage(document.querySelector("[data-visits-status]"), "La visita se reprogramó y se guardó un aviso local para el anfitrión.", false);
+        setMessage(document.querySelector("[data-visits-status]"), "", false);
+        showVisitsToast("¡Visita reprogramada correctamente!");
         renderVisits();
       } catch (error) {
         setMessage(document.querySelector("[data-visits-status]"), error.message, true);
@@ -537,7 +556,8 @@
       if (!button) return;
       try {
         store.cancelVisit(button.dataset.cancelVisit);
-        setMessage(document.querySelector("[data-visits-status]"), "La visita se canceló y se guardó un aviso local para el anfitrión.", false);
+        setMessage(document.querySelector("[data-visits-status]"), "", false);
+        showVisitsToast("¡Visita cancelada correctamente!");
         renderVisits();
       } catch (error) {
         setMessage(document.querySelector("[data-visits-status]"), error.message, true);
