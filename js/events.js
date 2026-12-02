@@ -114,7 +114,8 @@
     );
     const activeFilters = filters.types.length + filters.services.length + filters.rules.length +
       Number(filters.minPrice !== "") + Number(filters.maxPrice !== "");
-    document.querySelector("[data-filter-count]").textContent = `Filtros ${activeFilters}`;
+    const filterCount = document.querySelector("[data-filter-count]");
+    if (filterCount) filterCount.textContent = String(activeFilters);
 
     if (results.length) {
       results.forEach((room) => list.append(makeRoomCard(room, favoriteIds)));
@@ -156,6 +157,19 @@
   function initializeSearch() {
     const searchForm = document.querySelector(".room-search__form");
     const filtersForm = document.querySelector(".filters__form");
+    const filtersToggle = document.querySelector(".room-search__filters-toggle");
+    const filtersPanel = document.querySelector(".filters");
+    const filtersClose = filtersForm.querySelector(".filters__close");
+    const filtersBackdrop = document.querySelector(".filters-backdrop");
+    const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
+    const setFiltersOpen = (isOpen) => {
+      filtersPanel.classList.toggle("filters--open", isOpen);
+      filtersBackdrop.classList.toggle("filters-backdrop--visible", isOpen);
+      document.body.classList.toggle("filters-open", isOpen);
+      filtersToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) filtersClose.focus();
+      else if (isMobile()) filtersToggle.focus();
+    };
     const query = new URLSearchParams(window.location.search).get("ubicacion");
     if (query) byId("ubicacion").value = query;
     const minPrice = byId("presupuesto-min");
@@ -174,7 +188,9 @@
     });
     filtersForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (!filtersForm.reportValidity()) return;
       renderSearchResults();
+      setFiltersOpen(false);
     });
     filtersForm.addEventListener("reset", () => {
       window.setTimeout(() => {
@@ -182,6 +198,14 @@
         updatePriceBounds();
         renderSearchResults();
       }, 0);
+    });
+    filtersToggle.addEventListener("click", () => setFiltersOpen(true));
+    filtersClose.addEventListener("click", () => setFiltersOpen(false));
+    filtersBackdrop.addEventListener("click", () => setFiltersOpen(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && filtersToggle.getAttribute("aria-expanded") === "true") {
+        setFiltersOpen(false);
+      }
     });
 
     document.querySelector(".results__list").addEventListener("click", (event) => {
@@ -318,6 +342,36 @@
         showPageError(error);
       }
     });
+
+    const shareButton = document.querySelector("[data-share-room]");
+    const shareStatus = document.querySelector("[data-share-status]");
+    if (shareButton && shareStatus) {
+      shareButton.addEventListener("click", async () => {
+        const shareData = {
+          title: room.title,
+          text: `Mira esta habitación en ShareRoom: ${room.title}`,
+          url: window.location.href
+        };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+            setMessage(shareStatus, "Enlace compartido.", false);
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareData.url);
+            setMessage(shareStatus, "Enlace copiado al portapapeles.", false);
+          } else {
+            throw new Error("Este navegador no permite compartir el enlace.");
+          }
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+          setMessage(
+            shareStatus,
+            error instanceof Error ? error.message : "No se pudo compartir el enlace.",
+            true
+          );
+        }
+      });
+    }
   }
 
   function renderAvailableSlots(roomId, visitId) {

@@ -6,8 +6,9 @@ if (roomSearchForm && roomFiltersForm) {
   const rooms = window.SHAREROOM_ROOMS || [];
   const labels = window.SHAREROOM_ROOM_LABELS || { types: {}, features: {}, rules: {} };
   const locationInput = roomSearchForm.querySelector("#ubicacion");
-  const budgetInput = roomFiltersForm.querySelector("#presupuesto");
-  const budgetField = budgetInput.closest(".form-field");
+  const minBudgetInput = roomFiltersForm.querySelector("#presupuesto-min");
+  const maxBudgetInput = roomFiltersForm.querySelector("#presupuesto-max");
+  const budgetField = roomFiltersForm.querySelector(".filters__budget");
   const resultsList = document.querySelector(".results__list");
   const results = document.querySelector(".results");
   const resultCount = document.querySelector("[data-result-count]");
@@ -112,12 +113,10 @@ if (roomSearchForm && roomFiltersForm) {
   };
 
   const readBudget = () => {
-    const amounts = budgetInput.value.match(/[\d,]+/g);
-    if (!amounts) return null;
-    const values = amounts.map((amount) => Number(amount.replace(/,/g, "")));
-    if (values.some((amount) => !Number.isFinite(amount))) return null;
-    if (values.length === 1) return { min: 0, max: values[0] };
-    return { min: Math.min(values[0], values[1]), max: Math.max(values[0], values[1]) };
+    const min = minBudgetInput.value === "" ? 0 : Number(minBudgetInput.value);
+    const max = maxBudgetInput.value === "" ? Infinity : Number(maxBudgetInput.value);
+    if (!Number.isFinite(min) || min < 0 || max < 0 || max < min) return null;
+    return { min, max };
   };
 
   const renderResults = () => {
@@ -171,7 +170,8 @@ if (roomSearchForm && roomFiltersForm) {
 
   locationInput.addEventListener("input", () => locationInput.setCustomValidity(""));
   roomFiltersForm.addEventListener("change", renderResults);
-  budgetInput.addEventListener("input", renderResults);
+  minBudgetInput.addEventListener("input", renderResults);
+  maxBudgetInput.addEventListener("input", renderResults);
   roomFiltersForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (readBudget()) {

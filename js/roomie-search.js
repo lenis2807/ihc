@@ -25,7 +25,7 @@
   const card = (person) => `
     <article class="roomies__card" data-roomie-id="${person.id}">
       <img class="roomies__mini-img" src="${person.image}" alt="Fotografía de ${person.name}">
-      <span class="roomies__initials" aria-hidden="true">${person.name.charAt(0)}</span>
+      <span class="roomies__initials" aria-hidden="true" hidden>${person.name.charAt(0)}</span>
       <div class="roomies__card-body">
         <h3 class="roomies__card-name">${person.name}${person.age ? `, ${person.age}` : ""}</h3>
         <p class="roomies__card-meta">${[person.study, person.institution, ...(person.locations || [])].filter(Boolean).join(" · ")}</p>
@@ -33,6 +33,16 @@
       </div>
       <a class="btn btn--outline roomies__view" href="${detailsUrl(person.id)}">Ver perfil</a>
     </article>`;
+
+  const renderCards = (people) => {
+    list.innerHTML = people.map(card).join("");
+    list.querySelectorAll(".roomies__mini-img").forEach((image) => {
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        image.nextElementSibling.hidden = false;
+      }, { once: true });
+    });
+  };
 
   const renderLucia = (person) => {
     if (!person || person.id !== "1") {
@@ -69,7 +79,7 @@
     feature.querySelector(".roomies__profile-link").href = detailsUrl(person.id);
   };
 
-  list.innerHTML = profiles.filter((person) => person.id !== "1").map(card).join("");
+  renderCards(profiles.filter((person) => person.id !== "1"));
 
   const navigateFromCard = (event) => {
     if (event.target.closest("a, button, input, textarea, select")) return;
@@ -102,7 +112,7 @@
     });
     const lucia = matches.find((person) => person.id === "1");
     renderLucia(lucia);
-    list.innerHTML = matches.filter((person) => person.id !== "1").map(card).join("");
+    renderCards(matches.filter((person) => person.id !== "1"));
     const total = matches.length;
     count.textContent = `${total} ${total === 1 ? "perfil encontrado" : "perfiles encontrados"}`;
     emptyState.hidden = total !== 0;
