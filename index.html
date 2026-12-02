@@ -11,27 +11,31 @@
   <title>ShareRoom | Inicio y búsqueda</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>    
+
+<body>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-logo" href="index.html" aria-label="ShareRoom, ir al inicio">
+
+      <a class="site-logo" href="#home-title"
+         aria-label="ShareRoom, ir al inicio">
         <span class="site-logo__symbol" aria-hidden="true">SR</span>
         <span>ShareRoom</span>
       </a>
 
       <nav class="site-nav" aria-label="Navegación principal">
-        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="#home-title" aria-current="page">Inicio</a>
         <a href="#roomies-heading">Buscar roomies</a>
         <a href="#rooms-heading">Habitaciones</a>
-        <span class="nav-unavailable" aria-disabled="true">Mensajes</span>
+        <span class="nav-unavailable"
+              aria-disabled="true">Mensajes</span>
       </nav>
 
-    
       <div class="site-header__actions">
         <a class="btn btn--outline"
            href="pages/auth/login.html">
           Iniciar sesión
         </a>
+
         <a class="btn btn--primary"
            href="pages/auth/signup.html">
           Crear cuenta
@@ -41,18 +45,19 @@
       <span class="site-header__mobile-alert"
             aria-label="Notificaciones, próximamente"
             aria-disabled="true">
-
-          <img src="img/icons/notificaciones.svg"
-            alt="">
+        <img src="img/icons/notificaciones.svg" alt="">
       </span>
     </div>
   </header>
 
   <main>
+
     <!-- HERO E INICIO DE BÚSQUEDA -->
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-hero__inner">
+
         <div class="home-hero__content">
+
           <p class="home-hero__eyebrow">
             Vive cerca. Vive acompañado.
           </p>
@@ -72,38 +77,46 @@
             Conecta con personas compatibles y espacios
             verificados cerca de tu universidad.
           </p>
-          
+
           <!-- Acciones para visitantes en móvil -->
           <div class="hero-visitor-actions">
-              <a href="pages/auth/login.html"
-                 class="hero-visitor-actions__login">
-                  Iniciar sesión
-              </a>
-          
-              <a href="pages/auth/signup.html"
-                 class="hero-visitor-actions__signup">
-                  Crear cuenta
-              </a>
+            <a href="pages/auth/login.html"
+               class="hero-visitor-actions__login">
+              Iniciar sesión
+            </a>
+
+            <a href="pages/auth/signup.html"
+               class="hero-visitor-actions__signup">
+              Crear cuenta
+            </a>
           </div>
         </div>
 
-        
+        <!-- BUSCADOR -->
         <div class="search-panel">
-          
-          <div class="search-panel__tabs" aria-label="Buscar por tipo">
-            <a class="btn btn--primary" href="#rooms-heading">
+
+          <div class="search-panel__tabs"
+               aria-label="Buscar por tipo">
+
+            <button class="btn btn--primary"
+                    type="button"
+                    data-search-type="rooms"
+                    aria-pressed="true">
               <span class="label-desktop">Busco habitación</span>
               <span class="label-mobile">Habitación</span>
-            </a>
+            </button>
 
-            <a class="btn btn--outline" href="#roomies-heading">
+            <button class="btn btn--outline"
+                    type="button"
+                    data-search-type="roomies"
+                    aria-pressed="false">
               <span class="label-desktop">Busco roomie</span>
               <span class="label-mobile">Roomie</span>
-            </a>
+            </button>
           </div>
 
           <form class="search-panel__form"
-                action="index.html"
+                action="pages/rooms/search.html"
                 method="get"
                 role="search">
 
@@ -124,11 +137,10 @@
 
                 <input
                   id="ubicacion"
-                  name="ubicacion"
                   type="search"
+                  name="ubicacion"
                   placeholder="Universidad, distrito o zona"
-                  required
-                >
+                  required>
               </div>
             </div>
 
@@ -144,6 +156,7 @@
             Miraflores · San Miguel
           </p>
         </div>
+
       </div>
     </section>
 
@@ -153,6 +166,7 @@
 
       <div class="home-discovery__inner">
 
+        <!-- ROOMIES -->
         <section class="home-discovery__group"
                  aria-labelledby="roomies-heading">
 
@@ -162,7 +176,7 @@
           <div class="home-discovery__cards home-discovery__cards--people">
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--person">
                   <img src="img/profiles/lucia.png"
                        alt="Fotografía de Lucía">
@@ -175,7 +189,7 @@
             </article>
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--person">
                   <img src="img/profiles/diego.png"
                        alt="Fotografía de Diego">
@@ -188,7 +202,7 @@
             </article>
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--person">
                   <img src="img/profiles/mariana.png"
                        alt="Fotografía de Mariana">
@@ -199,9 +213,11 @@
                 </div>
               </a>
             </article>
+
           </div>
         </section>
 
+        <!-- HABITACIONES -->
         <section class="home-discovery__group"
                  aria-labelledby="rooms-heading">
 
@@ -211,7 +227,7 @@
           <div class="home-discovery__cards home-discovery__cards--rooms">
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--room">
                   <img src="img/rooms/habitacion-01.png"
                        alt="Habitación en San Miguel">
@@ -224,7 +240,7 @@
             </article>
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--room">
                   <img src="img/rooms/habitacion-02.png"
                        alt="Habitación amoblada en Miraflores">
@@ -237,7 +253,7 @@
             </article>
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="pages/auth/login.html">
                 <div class="card__media card__media--room">
                   <img src="img/rooms/habitacion-03.png"
                        alt="Habitación en Surco">
@@ -248,8 +264,10 @@
                 </div>
               </a>
             </article>
+
           </div>
         </section>
+
       </div>
     </section>
 
@@ -258,6 +276,7 @@
              aria-labelledby="assistant-heading">
 
       <div class="home-assistant__inner">
+
         <div class="home-assistant__heading">
           <h2 id="assistant-heading">
             Solicita ayuda de un agente
@@ -276,6 +295,7 @@
           </p>
 
           <div class="assistant-panel__controls">
+
             <div class="form-field">
               <label for="consulta">Tu consulta</label>
               <input
@@ -283,8 +303,7 @@
                 name="consulta"
                 type="text"
                 placeholder="Busco una habitación cerca de mi universidad"
-                disabled
-              >
+                disabled>
             </div>
 
             <button class="btn btn--primary"
@@ -292,25 +311,31 @@
                     disabled>
               Enviar
             </button>
+
           </div>
         </div>
+
       </div>
     </section>
+
   </main>
 
   <!-- PIE DE PÁGINA -->
   <footer class="site-footer">
-    <div class="site-footer__inner">
 
+    <div class="site-footer__inner">
       <h2>Acerca de nosotros:</h2>
 
       <div class="site-footer__grid">
+
         <section>
           <h3>ShareRoom</h3>
+
           <p>
             Somos un sitio que te ayuda a encontrar
             tu próximo roomie.
           </p>
+
           <p>
             Escríbenos:
             <a href="mailto:Shareroom@gmail.com">
@@ -326,8 +351,15 @@
 
         <nav aria-label="Enlaces del pie de página">
           <h3>Explorar</h3>
+
           <a href="#roomies-heading">Buscar perfil</a>
           <a href="#rooms-heading">Alquiler</a>
+
+          <!-- NUEVO: ACCESO A SUSCRIPCIONES -->
+          <a href="pages/account/subscriptions.html"
+            class="site-footer__premium">
+              Conocer ShareRoom Premium
+          </a>
         </nav>
 
         <section>
@@ -336,54 +368,53 @@
           <img
             src="img/branding/redes-sociales.png"
             alt="Facebook, Instagram y WhatsApp de ShareRoom"
-            class="footer-social__image"
-          >
+            class="footer-social__image">
 
           <p>Últimas actualizaciones</p>
         </section>
+
       </div>
     </div>
 
     <div class="site-footer__bottom">
       © 2026 ShareRoom. Todos los derechos reservados.
     </div>
+
   </footer>
 
-  
-<!-- NAVEGACIÓN INFERIOR MÓVIL -->
-<nav class="mobile-bottom-nav"
-     aria-label="Navegación móvil">
+  <!-- NAVEGACIÓN INFERIOR MÓVIL -->
+  <nav class="mobile-bottom-nav"
+       aria-label="Navegación móvil">
 
-    <a href="index.html"
+    <a href="#home-title"
        aria-current="page"
        aria-label="Inicio">
-        <img src="img/icons/Inicio.svg"
-             alt="">
+      <img src="img/icons/Inicio.svg" alt="">
     </a>
 
     <a href="#rooms-heading"
        aria-label="Buscar">
-        <img src="img/icons/buscar.svg"
-             alt="">
+      <img src="img/icons/buscar.svg" alt="">
     </a>
 
     <span aria-label="Publicar, próximamente"
           aria-disabled="true">
-        <img src="img/icons/publicar.svg"
-             alt="">
+      <img src="img/icons/publicar.svg" alt="">
     </span>
 
     <span aria-label="Mensajes, próximamente"
           aria-disabled="true">
-        <img src="img/icons/mensajes.svg"
-             alt="">
+      <img src="img/icons/mensajes.svg" alt="">
     </span>
 
     <span aria-label="Perfil, próximamente"
           aria-disabled="true">
-        <img src="img/icons/perfil.svg"
-             alt="">
+      <img src="img/icons/perfil.svg" alt="">
     </span>
 
-</nav>
+  </nav>
 
+  <script src="js/landing.js" defer></script>
+
+</body>
+</html>

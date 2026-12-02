@@ -36,9 +36,9 @@
       <a class="btn btn--primary" href="../rooms/search.html">Buscar habitaciones</a>
     </div>
     <nav class="favorites__tabs" aria-label="Filtros de favoritos">
-      <a class="is-active" href="#habitaciones">Habitaciones</a><a href="../rooms/visits.html">Mis visitas</a>
+      <a class="is-active" href="#habitaciones" data-favorites-tab="habitaciones">Habitaciones <span>6</span></a><a href="#roomies" data-favorites-tab="roomies">Roomies <span data-roomie-count>0</span></a><a href="#colecciones" data-favorites-tab="colecciones">Colecciones <span>2</span></a>
     </nav>
-    <div class="favorites__layout">
+    <div class="favorites__layout" id="favorites-room-layout">
       <section class="favorites__saved" id="habitaciones" aria-labelledby="saved-title">
         <div class="favorites__summary"><h2 id="saved-title" data-favorites-count>Habitaciones guardadas</h2><a href="../rooms/visits.html">Administrar visitas</a></div>
         <div class="favorites__grid">
@@ -51,7 +51,7 @@
         </div>
         <p class="favorites__empty" data-favorites-empty hidden>No tienes habitaciones guardadas. Explora los resultados y guarda las que te interesen.</p>
       </section>
-      <aside class="favorites__sidebar" id="coleccion" aria-label="Información de favoritos">
+      <aside class="favorites__sidebar" id="colecciones" aria-label="Información de favoritos">
         <section class="favorites__collection">
           <div class="favorites__collection-heading"><h2>Datos locales</h2></div>
           <p>Esta lista solo se almacena en el navegador actual. No se sincroniza con otros dispositivos.</p>
@@ -60,7 +60,15 @@
         <section class="favorites__tip"><h2>Compara con calma</h2><p>Revisa ubicación, reglas de convivencia y costos totales antes de coordinar una visita.</p></section>
       </aside>
     </div>
+    <section class="favorites__saved" id="roomies" aria-labelledby="saved-roomies-title" hidden>
+      <div class="favorites__summary"><h2 id="saved-roomies-title">Roomies guardados</h2><a href="../roomies/search.html">Explorar perfiles</a></div>
+      <div class="favorites__grid" data-saved-roomies></div>
+      <p class="roomie-favorites__empty" data-roomies-empty>Aún no guardaste perfiles de roomies.</p>
+    </section>
   </main>
   <nav class="mobile-bottom-nav" aria-label="Navegación móvil"><a href="home.html" aria-label="Inicio"><img src="../../img/icons/Inicio.svg" alt=""></a><a href="../rooms/search.html" aria-label="Buscar"><img src="../../img/icons/buscar.svg" alt=""></a><a href="favorites.html" aria-current="page" aria-label="Favoritos">♡</a><a href="../rooms/visits.html" aria-label="Mis visitas">◷</a><a href="profile.html" aria-label="Perfil"><img src="../../img/icons/perfil.svg" alt=""></a></nav>
+  <script src="../../js/roomies-data.js" defer></script>
+  <script src="../../js/roomie-favorites.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
 </body>
 </html>

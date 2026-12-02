@@ -24,7 +24,8 @@
   </header>
 
   <main class="room-detail">
-    <div class="room-detail__topbar"><a href="favorites.html">‹ Favoritos</a><span data-room-location>Habitaciones / Pueblo Libre</span><div><a href="#compartir">Compartir</a><button class="btn btn--outline" type="button" data-room-detail-favorite aria-pressed="false">♡ Guardar en favoritos</button></div></div>
+    <div class="room-detail__topbar"><a href="favorites.html">‹ Favoritos</a><span data-room-location>Habitaciones / Pueblo Libre</span><div><button type="button" data-share-room>Compartir</button><button class="btn btn--outline" type="button" data-room-detail-favorite aria-pressed="false">♡ Guardar en favoritos</button></div></div>
+    <p class="room-detail__share-status" data-share-status role="status" aria-live="polite" hidden></p>
     <section class="room-detail__gallery" aria-label="Galería de la habitación"><img class="room-detail__hero-image" src="../../img/rooms/habitacion-01.png" alt="Habitación luminosa en Pueblo Libre"><div><img src="../../img/rooms/habitacion-02.png" alt="Área común del departamento"><img src="../../img/rooms/habitacion-03.png" alt="Detalle del departamento"></div></section>
     <div class="room-detail__content">
       <article class="room-detail__description">
@@ -44,5 +45,6 @@
     <a class="room-detail__back-link" href="favorites.html">Habitación guardada en Favoritos · Ver favoritos</a>
   </main>
   <nav class="mobile-bottom-nav" aria-label="Navegación móvil"><a href="home.html" aria-label="Inicio"><img src="../../img/icons/Inicio.svg" alt=""></a><a href="home.html#rooms-heading" aria-label="Buscar"><img src="../../img/icons/buscar.svg" alt=""></a><span aria-label="Publicar, próximamente" aria-disabled="true"><img src="../../img/icons/publicar.svg" alt=""></span><span aria-label="Mensajes, próximamente" aria-disabled="true"><img src="../../img/icons/mensajes.svg" alt=""></span><a href="profile.html" aria-label="Perfil"><img src="../../img/icons/perfil.svg" alt=""></a></nav>
+  <script src="../../js/mobile-nav.js" defer></script>
 </body>
 </html>

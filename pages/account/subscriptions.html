@@ -112,10 +112,13 @@
 
                     <div class="subscription-hero__actions">
 
-                        <a href="#premium-benefits"
-                           class="btn btn--primary">
-                            Conocer el plan
-                        </a>
+                        
+                    <button type="button"
+                            id="premium-plans-button"
+                            class="btn btn--primary">
+                        Conocer el plan
+                    </button>
+
 
                         <a href="../rooms/search.html"
                            class="btn btn--outline">
@@ -241,7 +244,7 @@
                                     id="premium-email"
                                     name="correo"
                                     type="email"
-                                    value="Ingresa tu correo electrónico"
+                                    placeholder="Ingresa tu correo electrónico"
                                     autocomplete="email"
                                     required>
 
@@ -250,8 +253,7 @@
                             <!-- Botón visual: no envía información -->
                             <button class="btn btn--primary
                                            subscription-form__submit"
-                                    type="button"
-                                    disabled>
+                                    type="submit">
                                 Pedir más información
                             </button>
 
@@ -260,27 +262,6 @@
                     </form>
 
                 </div>
-
-                <!-- ESTADOS DE VALIDACIÓN DEL MOCKUP -->
-                <aside class="subscription-validations"
-                       aria-label="Ejemplos de validación">
-
-                    <div class="subscription-validation">
-
-                        <span class="subscription-validation__icon"
-                              aria-hidden="true">!</span>
-
-                        <div>
-                            <strong>Campo obligatorio</strong>
-                            <p>
-                                Ingresa tu correo para recibir
-                                la propuesta del plan.
-                            </p>
-                        </div>
-
-                    </div>
-
-                </aside>
 
             </div>
         </section>
@@ -335,5 +316,8 @@
 
     </footer>
 
+  <div class="subscription-toast" id="subscription-toast" role="status" aria-live="polite" hidden></div>
+  <script src="../../js/subscription-contact.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
 </body>
 </html>
