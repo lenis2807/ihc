@@ -530,6 +530,49 @@ h1, h2, h3, p {
   gap: 10px;
 }
 
+/* Área de conversación del agente */
+#mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* Burbuja de mensaje */
+.assistant-message {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Mensajes del usuario */
+.assistant-message--user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+/* Respuestas del agente */
+.assistant-message--assistant {
+  align-self: flex-start;
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 6px;
+}
+
+/* Mensaje mientras el agente procesa */
+.assistant-message--loading {
+  align-self: flex-start;
+  background: white;
+  color: var(--muted);
+  font-style: italic;
+}
+
 #boton-microfono.escuchando {
   background: var(--primary);
   color: white;
