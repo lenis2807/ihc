@@ -8,7 +8,9 @@ if (room) {
     if (element) element.textContent = value;
   };
   const money = (amount) => `S/ ${amount.toLocaleString("en-US")}`;
-  const imagePath = (file) => `../../img/rooms/${file}`;
+  const imagePath = (file) => file.startsWith("data:image/")
+    ? file
+    : `../../img/rooms/${file}`;
   const labels = window.SHAREROOM_ROOM_LABELS || { types: {}, features: {}, rules: {} };
   const iconSources = Array.from(document.querySelectorAll(".detail__amenities .detail__amenity svg"));
   const icons = { wifi: iconSources[0], amoblado: iconSources[1], cocina: iconSources[2], lavanderia: iconSources[3] };
@@ -99,6 +101,9 @@ if (room) {
   }
 
   document.title = `${room.title} | ShareRoom`;
+  document.querySelectorAll(".detail__review").forEach((link) => {
+    link.href = `review.html?id=${encodeURIComponent(room.id)}`;
+  });
 
   const visitStore = window.ShareRoomStore;
   const visitForm = document.querySelector("[data-visit-form]");
@@ -117,6 +122,56 @@ if (room) {
       visitToast.hidden = true;
     }, 4000);
   };
+
+  const favoriteButton = document.querySelector(".detail__save");
+  if (favoriteButton && visitStore) {
+    const updateFavoriteButton = (isSaved) => {
+      favoriteButton.setAttribute("aria-pressed", String(isSaved));
+      favoriteButton.querySelector(".detail__save-text--idle").hidden = isSaved;
+      favoriteButton.querySelector(".detail__save-text--done").hidden = !isSaved;
+    };
+
+    try {
+      updateFavoriteButton(visitStore.getFavoriteRoomIds().includes(room.id));
+    } catch (error) {
+      showVisitToast(error.message || "No se pudieron cargar tus favoritos.");
+    }
+
+    favoriteButton.addEventListener("click", () => {
+      try {
+        updateFavoriteButton(visitStore.toggleFavorite(room.id));
+      } catch (error) {
+        showVisitToast(error.message || "No se pudo actualizar tus favoritos.");
+      }
+    });
+  }
+
+  const shareButton = document.querySelector("[data-share-room]");
+  if (shareButton) {
+    shareButton.addEventListener("click", async () => {
+      const shareData = {
+        title: room.title,
+        text: `Mira esta habitación en ShareRoom: ${room.title}`,
+        url: window.location.href
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(shareData.url);
+          showVisitToast("Enlace copiado.");
+        } else {
+          throw new Error("Este navegador no permite compartir el enlace.");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          showVisitToast(error.message || "No se pudo compartir el enlace.");
+        }
+      }
+    });
+  }
+
   const formatVisitTime = (value) => new Intl.DateTimeFormat("es-PE", {
     dateStyle: "medium",
     timeStyle: "short"

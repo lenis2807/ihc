@@ -254,6 +254,10 @@ h1, h2, h3, p {
   color: var(--muted);
 }
 
+.home-hero__listings-link {
+  align-self: flex-start;
+}
+
 /* PANEL DE B├ÜSQUEDA */
 .search-panel {
   min-width: 0;
@@ -571,6 +575,13 @@ h1, h2, h3, p {
   background: white;
   color: var(--muted);
   font-style: italic;
+}
+
+.assistant-message__link {
+  align-self: flex-start;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 #boton-microfono.escuchando {
@@ -3771,6 +3782,7 @@ h1, h2, h3, p {
 
 .profile-settings__avatar--large { width: 50px; height: 50px; font-size: 14px; }
 .profile-settings__avatar--photo { width: 76px; height: 76px; font-size: 21px; }
+.profile-settings__avatar [data-profile-photo] { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 
 .profile-settings__status {
   position: absolute;
@@ -4044,6 +4056,8 @@ h1, h2, h3, p {
 .room-detail__topbar > span { flex: 1; }
 .room-detail__topbar > div { display: flex; gap: 8px; align-items: center; }
 .room-detail__topbar > div > a:first-child { color: var(--primary); }
+.room-detail__topbar > div > button:first-child { padding: 0; border: 0; background: transparent; color: var(--primary); font: inherit; text-decoration: underline; cursor: pointer; }
+.room-detail__share-status { margin: -8px 0 16px; color: var(--primary); font-size: 12px; }
 .room-detail__topbar .btn { min-height: 38px; padding: 8px 14px; font-size: 11px; }
 .room-detail__gallery { display: grid; gap: 10px; }
 .room-detail__gallery img { display: block; width: 100%; height: 160px; border-radius: 12px; object-fit: cover; }
@@ -4406,6 +4420,7 @@ h1, h2, h3, p {
 .roomies__bar { grid-column: 1 / -1; width: 100%; height: 8px; overflow: hidden; border: 0; border-radius: 999px; background: var(--line); accent-color: var(--primary); }
 .roomies__others { display: grid; gap: 12px; min-width: 0; }
 .roomies__card { display: flex; align-items: center; gap: 12px; }
+.roomies__mini-img { display: block; flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--mint); }
 .roomies__initials { display: grid; flex: none; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--mint); color: var(--primary); font-size: 13px; font-weight: 700; }
 .roomies__card-body { display: grid; flex: 1; gap: 4px; min-width: 0; }
 .roomies__card-name { color: var(--primary); font-size: 14px; }

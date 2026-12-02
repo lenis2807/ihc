@@ -72,14 +72,15 @@ Sitio web responsivo para buscar habitaciones, encontrar roomies compatibles y p
 
 ## Alcance
 
-Las pantallas existentes siguen siendo principalmente estáticas. La búsqueda y las vistas de habitaciones, favoritos, reseñas y visitas implementan interacciones en JavaScript vanilla y persisten sus datos en `localStorage`.
+Las pantallas existentes combinan contenido de demostración con interacciones locales en JavaScript vanilla. La búsqueda y las vistas de habitaciones, favoritos, reseñas y visitas persisten sus datos en `localStorage`. Las publicaciones creadas desde el formulario o el agente se guardan en `shareroom_lista_publicaciones`, aparecen en “Mis publicaciones”, se destacan en el inicio y se incorporan a la búsqueda mientras estén publicadas. El agente puede buscar y recomendar habitaciones, consultar visitas y horarios disponibles, y reservar una visita o publicar una habitación después de pedir confirmación explícita.
 
 - **Sí:** HTML semántico, CSS responsive, validación nativa de formularios, navegación relativa y JavaScript vanilla para las funciones anteriores.
 - **Scripts locales:** `localstorage.js` conserva los helpers genéricos de guardado, lectura y eliminación; `room-store.js` implementa el modelo local de habitaciones; `events.js` conecta ese modelo con las pantallas.
-- **Persistencia:** la aplicación usa la clave `shareroom.local.v1`; habitaciones de ejemplo, favoritos, reseñas, visitas y avisos simulados permanecen en el navegador actual.
-- **US09 y US11:** al confirmar una visita se verifica de nuevo la disponibilidad; las visitas programadas pueden reprogramarse o cancelarse. Las visitas realizadas no se pueden modificar. Los avisos al anfitrión son registros locales, no mensajes enviados.
-- **No:** servidor, API REST, llamadas a servicios externos, frameworks, autenticación real, sincronización entre dispositivos ni envío de notificaciones fuera del navegador.
-- **Otras pantallas:** las funciones no incluidas en este alcance mantienen su comportamiento visual estático.
+- **Persistencia:** la aplicación usa `shareroom.local.v1` para habitaciones, favoritos, reseñas, visitas y avisos, y claves locales específicas para otros flujos. Los anuncios y mensajes de contacto permanecen en el navegador actual; no se comparten con otros usuarios o dispositivos.
+- **US09 y US11:** al confirmar una visita se verifica de nuevo la disponibilidad; las visitas programadas pueden reprogramarse o cancelarse desde las pantallas de habitaciones. Las visitas realizadas no se pueden modificar. El agente también puede reservar visitas con confirmación explícita. Los avisos al anfitrión son registros locales, no mensajes enviados.
+- **No:** backend de datos, API REST propia, autenticación real, sincronización entre dispositivos ni envío de mensajes o notificaciones a terceros.
+- **Agente:** cuando está configurado, consulta la función `/.netlify/functions/chat`; las publicaciones y reservas de visita que crea se guardan solo en el navegador. Las acciones de eventos existentes se conservan.
+- **Simulaciones:** la sesión del prototipo no equivale a una cuenta real; las funciones locales no representan una base de datos compartida ni el envío de correos o mensajes.
 
 ## Reglas
 
@@ -105,8 +106,7 @@ Las pantallas existentes siguen siendo principalmente estáticas. La búsqueda y
 
 - **Tipografía:** utilizar Montserrat e incluir los enlaces de Google Fonts en el `<head>` de cada nuevo HTML.
 
-- **Tecnologías:** utilizar HTML5 y CSS3 en todas las pantallas. Para las funciones locales de habitaciones, enlazar en orden `js/localstorage.js`, `js/room-store.js` y `js/events.js`; no agregar dependencias ni servicios externos.
-- **Simulaciones:** las funciones locales no representan sesiones reales, una base de datos compartida ni el envío de correos o mensajes.
+- **Tecnologías:** utilizar HTML5 y CSS3 en todas las pantallas. Las pantallas de habitaciones enlazan los scripts locales que requieren, respetando su orden de carga; no agregar dependencias externas.
 
 - **Organización:** reutilizar los componentes existentes y evitar selectores duplicados, estilos innecesarios o modificaciones de pantallas que ya funcionan correctamente.
 

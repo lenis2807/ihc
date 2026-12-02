@@ -13,7 +13,7 @@
   const isPublish = section === "account" && ["publish-room.html", "publish-preview.html", "publish-success.html"].includes(page);
   const isProfile = section === "account" && !isHome && !isPublish;
 
-  const homeHref = section === "account" ? "home.html" : "../account/home.html";
+  const homeHref = section === "account" ? "home.html" : "../../index.html";
   let searchHref;
   if (isRoomies) {
     const searchQuery = new URLSearchParams();

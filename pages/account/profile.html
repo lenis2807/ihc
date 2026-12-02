@@ -22,14 +22,14 @@
         <a href="home.html#roomies-heading">Buscar roomies</a>
         <a href="../rooms/search.html">Habitaciones</a>
         <a href="../rooms/visits.html">Mis visitas</a>
-        <span class="nav-unavailable" aria-disabled="true">Mensajes</span>
+        <a href="../roomies/messages.html">Mensajes</a>
       </nav>
       <div class="member-header__actions">
         <a class="member-header__icon" href="favorites.html" aria-label="Favoritos">♡</a>
         <a class="member-header__icon" href="notifications.html" aria-label="Notificaciones">
           <img src="../../img/icons/notificaciones.svg" alt="">
         </a>
-        <a class="btn btn--outline member-header__publish" href="#publicar">Publicar habitación</a>
+        <a class="btn btn--outline member-header__publish" href="publish-room.html">Publicar habitación</a>
         <a class="member-header__avatar" href="profile.html" aria-label="Mi perfil">AV</a>
       </div>
       <a class="site-header__mobile-alert" href="notifications.html" aria-label="Notificaciones">
@@ -41,7 +41,7 @@
   <main class="profile-settings">
     <aside class="profile-settings__sidebar" aria-label="Menú de configuración">
       <div class="profile-settings__user">
-        <div class="profile-settings__avatar profile-settings__avatar--large" aria-hidden="true">AV<span class="profile-settings__status"></span></div>
+        <div class="profile-settings__avatar profile-settings__avatar--large" aria-hidden="true"><img data-profile-photo alt="" hidden><span data-profile-initials>AV</span><span class="profile-settings__status"></span></div>
         <div>
           <strong>Ana Valdez</strong>
           <span>Perfil 85% completo</span>
@@ -56,7 +56,7 @@
         <a href="#pagos"><span aria-hidden="true">▣</span>Pagos</a>
         <a href="#ayuda"><span aria-hidden="true">?</span>Ayuda y soporte</a>
         <span class="profile-settings__divider"></span>
-        <a href="../../index.html"><span aria-hidden="true">↪</span>Cerrar sesión</a>
+        <a href="../../index.html" data-logout><span aria-hidden="true">↪</span>Cerrar sesión</a>
       </nav>
     </aside>
 
@@ -81,13 +81,13 @@
         <section class="profile-settings__card profile-settings__card--personal" id="datos-personales" aria-labelledby="personal-title">
           <h2 id="personal-title" class="visually-hidden">Datos personales</h2>
           <div class="profile-settings__photo">
-            <div class="profile-settings__avatar profile-settings__avatar--photo" aria-hidden="true">AV<span class="profile-settings__status"></span></div>
+            <div class="profile-settings__avatar profile-settings__avatar--photo" aria-hidden="true"><img data-profile-photo alt="" hidden><span data-profile-initials>AV</span><span class="profile-settings__status"></span></div>
             <div>
               <strong>Foto de perfil</strong>
               <div class="profile-settings__photo-actions">
                 <label class="btn btn--outline" for="foto-perfil">Cambiar foto</label>
                 <input id="foto-perfil" name="foto_perfil" type="file" accept="image/png,image/jpeg" class="visually-hidden">
-                <a class="btn btn--outline" href="#datos-personales">Eliminar</a>
+                <button class="btn btn--outline" id="eliminar-foto-perfil" type="button">Eliminar</button>
               </div>
             </div>
           </div>
@@ -147,6 +147,7 @@
       <div class="profile-session">
           <button type="button"
                   id="cerrar-sesion"
+                  data-logout
                   class="btn btn--outline profile-session__logout">
               Cerrar sesión
           </button>
@@ -159,8 +160,8 @@
   <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
     <a href="home.html" aria-label="Inicio"><img src="../../img/icons/Inicio.svg" alt=""></a>
     <a href="home.html#rooms-heading" aria-label="Buscar"><img src="../../img/icons/buscar.svg" alt=""></a>
-    <span aria-label="Publicar, próximamente" aria-disabled="true"><img src="../../img/icons/publicar.svg" alt=""></span>
-    <span aria-label="Mensajes, próximamente" aria-disabled="true"><img src="../../img/icons/mensajes.svg" alt=""></span>
+    <a href="publish-room.html" aria-label="Publicar habitación"><img src="../../img/icons/publicar.svg" alt=""></a>
+    <a href="../roomies/messages.html" aria-label="Mensajes"><img src="../../img/icons/mensajes.svg" alt=""></a>
     <a href="profile.html" aria-current="page" aria-label="Perfil"><img src="../../img/icons/perfil.svg" alt=""></a>
   </nav>
 

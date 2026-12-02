@@ -189,6 +189,13 @@ const crearPublicacion = (publicacion) => {
   const publicaciones = obtenerPublicaciones();
   const ids = publicaciones.map((p) => p.id);
   publicacion.id = Math.max(0, ...ids) + 1;
+  publicacion.estado = "publicado";
+  publicacion.publicadaPorUsuario = true;
+  const sesion = typeof obtenerSesion === "function" ? obtenerSesion() : null;
+  if (sesion?.correo) {
+    publicacion.publicadaPor = sesion.correo.trim().toLowerCase();
+    publicacion.propietario = sesion.nombre || "Anfitrión";
+  }
   publicaciones.push(publicacion);
   guardarDatos("shareroom_lista_publicaciones", publicaciones);
 };
@@ -212,6 +219,14 @@ const escribir = (selector, texto) => {
   const elemento = document.querySelector(selector);
   if (elemento) elemento.textContent = texto;
 };
+
+const escaparHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+})[char]);
 
 const mostrarAviso = (texto) => {
   let aviso = document.querySelector(".ml-toast");
@@ -272,6 +287,7 @@ const guardarBorrador = (e) => {
     titulo: document.querySelector("#room-title").value.trim(),
     distrito: document.querySelector("#room-district").value.trim(),
     universidad: document.querySelector("#room-university").value.trim(),
+    direccion: document.querySelector("#room-address").value.trim(),
     precio: Number(document.querySelector("#room-price").value),
     tipo: document.querySelector("#room-type").value.trim(),
     descripcion: document.querySelector("#room-description").value.trim(),
@@ -309,7 +325,7 @@ const llenarDesdeBorrador = () => {
 // --- Publicar: vista previa y confirmación ---
 const mostrarEtiquetas = (selectorLista, selectorBloque, items) => {
   document.querySelector(selectorLista).innerHTML = items
-    .map((item) => `<li>${item}</li>`)
+    .map((item) => `<li>${escaparHtml(item)}</li>`)
     .join("");
   document.querySelector(selectorBloque).hidden = items.length === 0;
 };
@@ -354,6 +370,7 @@ const publicarHabitacion = () => {
     precio: b.precio,
     distrito: b.distrito,
     universidad: b.universidad,
+    direccion: b.direccion,
     tipo: b.tipo,
     servicios: b.servicios,
     reglas: b.reglas,
@@ -374,13 +391,17 @@ const mostrarExito = () => {
     ? `${p.distrito} · Cerca de ${p.universidad}`
     : p.distrito;
   const servicios = (p.servicios || []).join(" · ") || p.tipo || "";
+  const verPublicacion = document.querySelector(".success-actions a[href='my-listings.html'], .success-actions a[href='room-detail.html']");
+  if (verPublicacion && p.id) {
+    verPublicacion.href = `publish-preview.html?id=${encodeURIComponent(p.id)}`;
+  }
 
   resumenExito.innerHTML = `
-    <img src="${p.imagen}" alt="Habitación publicada">
+    <img src="${escaparHtml(p.imagen)}" alt="Habitación publicada">
     <div class="success-listing__info">
-      <strong>${p.titulo}</strong>
-      <span>${ubicacion}</span>
-      <span>${servicios}</span>
+      <strong>${escaparHtml(p.titulo)}</strong>
+      <span>${escaparHtml(ubicacion)}</span>
+      <span>${escaparHtml(servicios)}</span>
       <p class="success-listing__price">S/ ${p.precio} <small>/ mes</small></p>
     </div>`;
   const hora = new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
@@ -391,10 +412,10 @@ const mostrarExito = () => {
 // --- Mis publicaciones: lista, filtros y resumen ---
 const crearHtmlTarjeta = (p) => `
   <article class="ml-card ${p.id === idSeleccionada ? "is-selected" : ""}" data-id="${p.id}">
-    <img src="${p.imagen}" alt=""
+    <img src="${escaparHtml(p.imagen)}" alt=""
       onerror="this.onerror=null;this.src='../../img/rooms/room-01.png'">
     <div class="ml-card__body">
-      <strong>${p.titulo}</strong>
+      <strong>${escaparHtml(p.titulo)}</strong>
       <span class="ml-card__price">S/ ${p.precio} / mes</span>
       <div class="ml-card__meta">
       <span class="ml-status ml-status--${p.estado}">${p.estado === "publicado" ? "Publicado" : p.estado === "ocupada" ? "Ocupada" : "Borrador"}</span>
@@ -405,7 +426,7 @@ const crearHtmlTarjeta = (p) => `
       <summary aria-label="Más opciones">⋮</summary>
       <div class="ml-kebab__menu">
         <a href="request-history.html?id=${p.id}">Ver solicitudes</a>
-        <button type="button" onclick="eliminarDeLista(${p.id})">Eliminar</button>
+        <button type="button" data-eliminar-publicacion="${p.id}">Eliminar</button>
       </div>
     </details>
   </article>`;
@@ -580,7 +601,7 @@ const crearHtmlSolicitud = (s) => {
       <img src="${imagen}" alt=""
         onerror="this.onerror=null;this.src='../../img/rooms/room-01.png'">
       <div class="rh-row__info">
-        <strong>${titulo}</strong>
+        <strong>${escaparHtml(titulo)}</strong>
         <small>${s.nombre} · ${formatearFecha(s.fecha)}</small>
       </div>
       <span class="rh-badge rh-badge--${s.estado}">${estadosSolicitud[s.estado]}</span>
@@ -603,6 +624,14 @@ const cancelarSolicitud = (idSolicitud) => {
 };
 
 document.addEventListener("click", (e) => {
+  const botonEliminar = e.target.closest("[data-eliminar-publicacion]");
+  if (botonEliminar) {
+    e.preventDefault();
+    e.stopPropagation();
+    eliminarDeLista(Number(botonEliminar.dataset.eliminarPublicacion));
+    return;
+  }
+
   const boton = e.target.closest("[data-cancelar]");
   if (!boton) return;
   e.preventDefault();

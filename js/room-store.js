@@ -223,8 +223,14 @@
       const types = criteria.types || [];
       const services = criteria.services || [];
       const rules = criteria.rules || [];
+      const localRooms = (root.SHAREROOM_ROOMS || [])
+        .filter((room) => String(room.id).startsWith("publication-"));
+      const rooms = [
+        ...state.rooms,
+        ...localRooms.filter((room) => !state.rooms.some((savedRoom) => savedRoom.id === room.id))
+      ];
 
-      return state.rooms.filter((room) => {
+      return rooms.filter((room) => {
         const searchable = normalizeText(`${room.title} ${room.district} ${room.location} ${room.nearby} ${room.description}`);
         return (
           (!query.length || query.every((term) => searchable.includes(term))) &&
@@ -298,7 +304,7 @@
 
     getAvailableSlots,
 
-    scheduleVisit(roomId, dateTime) {
+    scheduleVisit(roomId, dateTime, guest = "Ana Valdez") {
       return updateState((state) => {
         const room = getRoom(state, roomId);
         if (!state.rooms.some((item) => item.id === roomId)) {
@@ -309,7 +315,7 @@
         const visit = {
           id: createId("visit"),
           roomId,
-          guest: "Ana Valdez",
+          guest: String(guest || "Ana Valdez").trim() || "Ana Valdez",
           dateTime,
           status: "scheduled"
         };
