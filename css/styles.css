@@ -523,6 +523,19 @@ h1, h2, h3, p {
   gap: 12px;
 }
 
+.assistant-panel__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#boton-microfono.escuchando {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
 .assistant-panel__controls input:disabled {
   background: #fff;
   opacity: 1;

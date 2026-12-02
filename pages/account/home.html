@@ -342,25 +342,40 @@
             de convivencia estás buscando.
           </p>
 
-          <div class="assistant-panel__controls">
-            <div class="form-field">
-              <label for="consulta">Tu consulta</label>
-              <input
-                id="consulta"
-                name="consulta"
-                type="text"
-                placeholder="Busco una habitación cerca de mi universidad"
-                disabled
-              >
-            </div>
+          
+<div class="assistant-panel__controls">
+  <div class="form-field">
+    <label for="consulta">Tu consulta</label>
+    <input
+      id="consulta"
+      name="consulta"
+      type="text"
+      placeholder="Busco una habitación cerca de mi universidad"
+      disabled
+    >
+  </div>
 
-            <button class="btn btn--primary"
-                    type="button"
-                    disabled>
-              Enviar
-            </button>
-          </div>
-        </div>
+  <div class="assistant-panel__actions">
+    <button
+      class="btn btn--secondary"
+      id="boton-microfono"
+      type="button"
+      disabled
+      aria-label="Activar micrófono"
+      title="Hablar"
+    >
+      <i class="fa-solid fa-microphone"></i>
+    </button>
+
+    <button
+      class="btn btn--primary"
+      type="button"
+      disabled
+    >
+      Enviar
+    </button>
+  </div>
+</div>
       </div>
     </section>
   </main>
@@ -471,5 +486,8 @@
   <script src="../../js/session.js" defer></script>
   <script src="../../js/home.js" defer></script>
   <script src="../../js/mobile-nav.js" defer></script>
+  <script src="../../js/localstorage.js" defer></script>
+  <script src="../../js/room-store.js" defer></script>
+  <script src="../../js/agent.js" defer></script>
 </body>
 </html>
