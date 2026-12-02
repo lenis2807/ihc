@@ -99,4 +99,73 @@ if (room) {
   }
 
   document.title = `${room.title} | ShareRoom`;
+
+  const visitStore = window.ShareRoomStore;
+  const visitForm = document.querySelector("[data-visit-form]");
+  const visitSelect = document.querySelector("#visit-slot");
+  const visitSubmit = document.querySelector("[data-visit-submit]");
+  const noSlotsMessage = document.querySelector("[data-no-slots]");
+  const visitMessage = document.querySelector("[data-visit-message]");
+  const visitToast = document.querySelector("#visit-toast");
+  let visitToastTimer;
+  const showVisitToast = (message) => {
+    if (!visitToast) return;
+    visitToast.textContent = message;
+    visitToast.hidden = false;
+    window.clearTimeout(visitToastTimer);
+    visitToastTimer = window.setTimeout(() => {
+      visitToast.hidden = true;
+    }, 4000);
+  };
+  const formatVisitTime = (value) => new Intl.DateTimeFormat("es-PE", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  }).format(new Date(value));
+
+  const renderAvailableSlots = () => {
+    try {
+      const slots = visitStore.getAvailableSlots(room.id);
+      visitSelect.replaceChildren(new Option(
+        slots.length ? "Selecciona fecha y horario" : "No hay horarios disponibles",
+        ""
+      ));
+      slots.forEach((slot) => visitSelect.add(new Option(formatVisitTime(slot), slot)));
+      visitSelect.disabled = slots.length === 0;
+      visitSubmit.disabled = slots.length === 0;
+      noSlotsMessage.textContent = slots.length
+        ? ""
+        : "No hay horarios disponibles por ahora. Vuelve a revisar más adelante.";
+      noSlotsMessage.hidden = slots.length > 0;
+    } catch (error) {
+      visitSelect.replaceChildren(new Option("Horarios no disponibles", ""));
+      visitSelect.disabled = true;
+      visitSubmit.disabled = true;
+      noSlotsMessage.textContent = error.message || "No se pudieron cargar los horarios disponibles.";
+      noSlotsMessage.hidden = false;
+    }
+  };
+
+  if (visitStore && visitForm && visitSelect && visitSubmit && noSlotsMessage && visitMessage) {
+    renderAvailableSlots();
+    visitForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      try {
+        visitStore.scheduleVisit(room.id, visitSelect.value);
+        visitMessage.textContent = "";
+        visitMessage.classList.remove("is-error");
+        showVisitToast("¡Visita coordinada correctamente!");
+        renderAvailableSlots();
+      } catch (error) {
+        visitMessage.textContent = error.message;
+        visitMessage.classList.add("is-error");
+        renderAvailableSlots();
+      }
+    });
+  } else if (visitSelect && visitSubmit && noSlotsMessage) {
+    visitSelect.replaceChildren(new Option("Horarios no disponibles", ""));
+    visitSelect.disabled = true;
+    visitSubmit.disabled = true;
+    noSlotsMessage.textContent = "No se pudieron cargar los horarios disponibles.";
+    noSlotsMessage.hidden = false;
+  }
 }

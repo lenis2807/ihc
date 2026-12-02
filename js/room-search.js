@@ -6,14 +6,16 @@ if (roomSearchForm && roomFiltersForm) {
   const rooms = window.SHAREROOM_ROOMS || [];
   const labels = window.SHAREROOM_ROOM_LABELS || { types: {}, features: {}, rules: {} };
   const locationInput = roomSearchForm.querySelector("#ubicacion");
-  const budgetInput = roomFiltersForm.querySelector("#presupuesto");
-  const budgetField = budgetInput.closest(".form-field");
+  const minBudgetInput = roomFiltersForm.querySelector("#presupuesto-min");
+  const maxBudgetInput = roomFiltersForm.querySelector("#presupuesto-max");
+  const budgetField = roomFiltersForm.querySelector(".filters__budget");
   const resultsList = document.querySelector(".results__list");
   const results = document.querySelector(".results");
   const resultCount = document.querySelector("[data-result-count]");
   const resultTitle = document.querySelector("#results-title .label-desktop");
   const mobileResultTitle = document.querySelector("#results-title .label-mobile");
   const emptyMessage = document.querySelector(".results__empty p");
+  const emptyState = document.querySelector(".results__empty");
   const filtersToggle = document.querySelector(".room-search__filters-toggle");
   const filtersClose = roomFiltersForm.querySelector(".filters__close");
   const filtersPanel = roomFiltersForm.closest(".filters");
@@ -47,11 +49,11 @@ if (roomSearchForm && roomFiltersForm) {
   };
 
   const cardTemplate = document.querySelector("#room-card-template");
-  const emptyState = resultsList.querySelector(".results__empty");
+  const emptyStateCard = resultsList.querySelector(".results__empty");
   rooms.forEach((room) => {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
     card.dataset.roomId = room.id;
-    resultsList.insertBefore(card, emptyState);
+    resultsList.insertBefore(card, emptyStateCard);
   });
   const resultCards = Array.from(document.querySelectorAll(".results__list .room-card"));
   resultCards.forEach((card) => {
@@ -112,12 +114,12 @@ if (roomSearchForm && roomFiltersForm) {
   };
 
   const readBudget = () => {
-    const amounts = budgetInput.value.match(/[\d,]+/g);
-    if (!amounts) return null;
-    const values = amounts.map((amount) => Number(amount.replace(/,/g, "")));
-    if (values.some((amount) => !Number.isFinite(amount))) return null;
-    if (values.length === 1) return { min: 0, max: values[0] };
-    return { min: Math.min(values[0], values[1]), max: Math.max(values[0], values[1]) };
+    const min = minBudgetInput.value === "" ? 0 : Number(minBudgetInput.value);
+    const max = maxBudgetInput.value === "" ? Infinity : Number(maxBudgetInput.value);
+    if (!Number.isFinite(min) || min < 0 || (max !== Infinity && (!Number.isFinite(max) || max < 0))) {
+      return { valid: false, min, max };
+    }
+    return { valid: min <= max, min, max };
   };
 
   const renderResults = () => {
@@ -126,7 +128,7 @@ if (roomSearchForm && roomFiltersForm) {
     const types = selectedValues("tipo");
     const services = selectedValues("servicios");
     const rules = selectedValues("convivencia");
-    const validBudget = Boolean(budget);
+    const validBudget = budget.valid;
     budgetField.classList.toggle("form-field--error", !validBudget);
 
     const shown = resultCards.filter((card) => {
@@ -144,6 +146,7 @@ if (roomSearchForm && roomFiltersForm) {
 
     resultCards.forEach((card) => { card.hidden = !shown.includes(card); });
     results.classList.toggle("results--empty", shown.length === 0);
+    emptyState.hidden = shown.length > 0;
     resultCount.textContent = String(shown.length);
     resultTitle.textContent = query ? `Habitaciones para “${locationInput.value.trim()}”` : "Habitaciones disponibles";
     mobileResultTitle.textContent = query ? `${shown.length} resultados` : `${shown.length} habitaciones`;
@@ -171,10 +174,11 @@ if (roomSearchForm && roomFiltersForm) {
 
   locationInput.addEventListener("input", () => locationInput.setCustomValidity(""));
   roomFiltersForm.addEventListener("change", renderResults);
-  budgetInput.addEventListener("input", renderResults);
+  minBudgetInput.addEventListener("input", renderResults);
+  maxBudgetInput.addEventListener("input", renderResults);
   roomFiltersForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (readBudget()) {
+    if (readBudget().valid) {
       renderResults();
       closeFilters();
     }
