@@ -456,6 +456,19 @@
     return article;
   }
 
+  let visitsToastTimer;
+
+  function showVisitsToast(message) {
+    const toast = document.querySelector("#visits-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    window.clearTimeout(visitsToastTimer);
+    visitsToastTimer = window.setTimeout(() => {
+      toast.hidden = true;
+    }, 4000);
+  }
+
   function renderVisits() {
     const list = document.querySelector("[data-visits-list]");
     const visits = store.getVisits();
@@ -472,7 +485,8 @@
       event.preventDefault();
       try {
         store.rescheduleVisit(form.dataset.rescheduleVisit, form.elements.slot.value);
-        setMessage(document.querySelector("[data-visits-status]"), "La visita se reprogramó y se guardó un aviso local para el anfitrión.", false);
+        setMessage(document.querySelector("[data-visits-status]"), "", false);
+        showVisitsToast("¡Visita reprogramada correctamente!");
         renderVisits();
       } catch (error) {
         setMessage(document.querySelector("[data-visits-status]"), error.message, true);
@@ -483,7 +497,8 @@
       if (!button) return;
       try {
         store.cancelVisit(button.dataset.cancelVisit);
-        setMessage(document.querySelector("[data-visits-status]"), "La visita se canceló y se guardó un aviso local para el anfitrión.", false);
+        setMessage(document.querySelector("[data-visits-status]"), "", false);
+        showVisitsToast("¡Visita cancelada correctamente!");
         renderVisits();
       } catch (error) {
         setMessage(document.querySelector("[data-visits-status]"), error.message, true);

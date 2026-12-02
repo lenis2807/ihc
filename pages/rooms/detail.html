@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="../../css/styles.css">
   <script src="../../js/localstorage.js" defer></script>
   <script src="../../js/room-store.js" defer></script>
-  <script src="../../js/events.js" defer></script>
 </head>
 <body data-page="detail">
 
@@ -167,7 +166,6 @@
         </form>
 
         <a class="btn btn--primary detail__contact" href="contact.html">Contactar al propietario</a>
-        <p class="detail__note">La visita se guarda localmente. No se envía una notificación fuera de este navegador.</p>
         <a class="detail__visits-link" href="visits.html">Administrar mis visitas</a>
       </div>
 
@@ -183,6 +181,8 @@
     <a href="visits.html" aria-label="Mis visitas">◷</a>
     <a href="../account/profile.html" aria-label="Perfil"><img src="../../img/icons/perfil.svg" alt=""></a>
   </nav>
+
+  <div class="subscription-toast" id="visit-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="../../js/rooms-data.js" defer></script>
   <script src="../../js/room-detail.js" defer></script>
