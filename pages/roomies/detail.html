@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil de roomie | ShareRoom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <header class="site-header site-header--desktop">
+    <div class="site-header__inner">
+      <a class="site-logo" href="../../index.html"><span class="site-logo__symbol">SR</span> ShareRoom</a>
+      <nav class="site-nav" aria-label="Principal"><a href="../../index.html">Inicio</a><a href="search.html">Buscar roomies</a><a href="../rooms/search.html">Habitaciones</a><a href="messages.html">Mensajes</a></nav>
+      <div class="site-header__actions"><a class="site-header__icon" href="../account/favorites.html" aria-label="Favoritos">♡</a><a class="btn btn--outline" href="../account/favorites.html#roomies">Perfiles guardados</a></div>
+    </div>
+  </header>
+  <header class="roomies__topbar"><a class="roomies__topbar-back" href="search.html" aria-label="Volver a resultados">←</a><p class="roomies__topbar-title">Perfil de roomie</p><span></span></header>
+
+  <main class="roomie-detail" id="roomie-detail" aria-live="polite">
+    <nav class="roomie-detail__breadcrumb" aria-label="Ruta de navegación"><a href="search.html">Resultados</a><span aria-hidden="true">/</span><span data-field="breadcrumb"></span></nav>
+    <p class="roomie-detail__notice" id="profile-not-found" role="status" hidden>No encontramos este perfil. <a href="search.html">Volver a buscar roomies</a>.</p>
+    <section class="roomie-detail__hero" data-section="identity">
+      <img class="roomie-detail__photo" data-field="image" src="" alt="">
+      <div class="roomie-detail__identity">
+        <p class="roomie-detail__verified" data-field="verified" hidden>✓ Perfil verificado</p>
+        <h1 data-field="name"></h1>
+        <p class="roomie-detail__subtitle" data-field="identity"></p>
+        <p class="roomie-detail__locations" data-field="locations"></p>
+        <ul class="roomie-detail__facts" data-list="facts"></ul>
+        <p class="roomie-detail__activity" data-field="activity" hidden></p>
+        <div class="roomie-detail__actions">
+          <a class="btn btn--primary" data-action="contact" href="contact.html">Enviar mensaje</a>
+          <button class="btn btn--outline" data-action="save" type="button" aria-pressed="false">♡ Guardar perfil</button>
+        </div>
+        <p class="roomie-detail__response" data-field="response" hidden></p>
+      </div>
+    </section>
+
+    <div class="roomie-detail__columns">
+      <div class="roomie-detail__main-column">
+        <section class="roomie-detail__panel" data-section="about" hidden><h2>Acerca de mí</h2><p data-field="description"></p></section>
+        <section class="roomie-detail__panel" data-section="habits" hidden><h2>Estilo y convivencia</h2><ul class="roomie-detail__tags" data-list="habits"></ul></section>
+        <section class="roomie-detail__panel" data-section="reviews" hidden><div class="roomie-detail__section-heading"><h2>Reseñas y opiniones</h2><div class="roomie-detail__rating"><strong data-field="rating"></strong><span aria-label="estrellas">★★★★★</span><small data-field="review-count"></small></div></div><div data-list="reviews"></div></section>
+      </div>
+      <aside class="roomie-detail__side-column">
+        <section class="roomie-detail__panel roomie-detail__compat" data-section="compatibility" hidden><div class="roomie-detail__section-heading"><h2>Compatibilidad</h2><strong data-field="compat-total"></strong></div><ul data-list="compatibility"></ul></section>
+        <section class="roomie-detail__panel" data-section="reference" hidden><h2>Referencia</h2><blockquote data-field="reference"></blockquote><p class="roomie-detail__reference-by" data-field="reference-author"></p></section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="roomie-modal" id="message-sent" role="dialog" aria-modal="true" aria-labelledby="message-sent-title" hidden>
+    <div class="roomie-modal__backdrop"></div>
+    <section class="roomie-modal__panel">
+      <button class="roomie-modal__close" type="button" aria-label="Cerrar">×</button>
+      <span class="roomie-modal__check" aria-hidden="true">✓</span>
+      <h2 id="message-sent-title">Mensaje enviado</h2>
+      <p data-field="sent-message">Tu mensaje se añadió a tu conversación.</p>
+      <a class="btn btn--outline" data-action="conversation" href="messages.html">Ver conversación</a>
+      <a class="btn btn--primary" href="search.html">Seguir explorando</a>
+    </section>
+  </div>
+  <script src="../../js/roomies-data.js" defer></script>
+  <script src="../../js/roomie-detail.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
+</body>
+</html>

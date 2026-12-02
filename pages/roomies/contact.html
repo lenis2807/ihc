@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contactar roomie | ShareRoom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <header class="site-header site-header--desktop"><div class="site-header__inner">
+    <a class="site-logo" href="../../index.html"><span class="site-logo__symbol">SR</span> ShareRoom</a>
+    <nav class="site-nav" aria-label="Principal"><a href="../../index.html">Inicio</a><a href="search.html">Buscar roomies</a><a href="../rooms/search.html">Habitaciones</a><a href="messages.html">Mensajes</a></nav>
+  </div></header>
+  <header class="roomies__topbar"><a class="roomies__topbar-back" data-field="top-back" href="search.html" aria-label="Volver al perfil">←</a><p class="roomies__topbar-title">Enviar mensaje</p><span></span></header>
+  <main class="roomie-contact">
+    <a class="roomie-contact__back" data-field="back" href="search.html">← Volver al perfil</a>
+    <div class="roomie-contact__layout">
+      <section class="roomie-contact__intro"><p class="roomie-contact__eyebrow">CONTACTAR ROOMIE</p><h1>Cuéntale un poco sobre ti</h1><p>Completa el formulario para iniciar la conversación con <strong data-field="name">este perfil</strong>.</p>
+        <div class="roomie-contact__person"><img data-field="image" src="" alt=""><div><strong data-field="person-name"></strong><span data-field="person-info"></span></div></div>
+      </section>
+      <form class="roomie-contact__form" id="roomie-contact-form" novalidate>
+        <div class="roomie-contact__field"><label for="contact-name">Nombre completo *</label><input id="contact-name" name="name" autocomplete="name" required><small class="roomie-contact__error" data-error="name"></small></div>
+        <div class="roomie-contact__field"><label for="contact-email">Correo electrónico *</label><input id="contact-email" name="email" type="email" autocomplete="email" required><small class="roomie-contact__error" data-error="email"></small></div>
+        <div class="roomie-contact__field"><label for="contact-phone">Teléfono</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="7" maxlength="20" pattern="\+?[0-9](?:(?: |-)?[0-9]){6,14}"><small class="roomie-contact__error" data-error="phone"></small></div>
+        <div class="roomie-contact__field"><label for="contact-budget">Presupuesto mensual (S/)</label><input id="contact-budget" name="budget" type="number" min="0" step="any" inputmode="numeric"><small class="roomie-contact__error" data-error="budget"></small></div>
+        <div class="roomie-contact__field roomie-contact__field--wide"><label for="contact-message">Mensaje *</label><textarea id="contact-message" name="message" rows="5" maxlength="1000" required placeholder="Preséntate y cuéntale qué estás buscando…"></textarea><small class="roomie-contact__error" data-error="message"></small></div>
+        <p class="roomie-contact__form-error" id="contact-form-error" role="alert" hidden>Revisa los campos señalados para continuar.</p>
+        <button class="btn btn--primary roomie-contact__submit" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </main>
+  <script src="../../js/roomies-data.js" defer></script>
+  <script src="../../js/roomie-message-store.js" defer></script>
+  <script src="../../js/roomie-contact.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
+</body>
+</html>

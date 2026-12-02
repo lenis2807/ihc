@@ -48,18 +48,17 @@
                 <a href="home.html"
                 aria-current="page">Inicio</a>
 
-                <a href="#roomies-heading">
+                <a href="../roomies/search.html">
                     Buscar roomies
                 </a>
 
-                <a href="#rooms-heading">
+                <a href="../rooms/search.html">
                     Habitaciones
                 </a>
 
-                <span class="nav-unavailable"
-                    aria-disabled="true">
+                <a href="../roomies/messages.html">
                     Mensajes
-                </span>
+                </a>
             </nav>
 
             <!-- Acciones de usuario registrado -->
@@ -68,8 +67,7 @@
                 <!-- Favoritos: próxima pantalla -->
                 <a href="favorites.html" aria-label="Favoritos">
                 <span class="member-header__icon"
-                    aria-label="Favoritos, próximamente"
-                    aria-disabled="true">
+                    aria-label="Favoritos">
                     <svg viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -85,8 +83,7 @@
                 <!-- Notificaciones -->
                 <a href="notifications.html" aria-label="Notificaciones">
                 <span class="member-header__icon"
-                    aria-label="Notificaciones, próximamente"
-                    aria-disabled="true">
+                    aria-label="Notificaciones">
                     <img src="../../img/icons/notificaciones.svg"
                         alt="">
                 </span>
@@ -103,15 +100,23 @@
                     aria-label="Perfil de Ana Valdez">
                     AV
                 </a>
+
+                <!-- Cerrar sesión TB4 -->
+                <button type="button"
+                        id="cerrar-sesion"
+                        class="btn btn--outline session-logout">
+                    Cerrar sesión
+                </button>
+
             </div>
 
             <!-- Notificaciones en móvil -->
-            <span class="site-header__mobile-alert"
-                aria-label="Notificaciones, próximamente"
-                aria-disabled="true">
+            <a class="site-header__mobile-alert"
+                href="notifications.html"
+                aria-label="Notificaciones">
                 <img src="../../img/icons/notificaciones.svg"
                     alt="">
-            </span>
+            </a>
 
         </div>
     </header>
@@ -142,23 +147,29 @@
             Conecta con personas compatibles y espacios
             verificados cerca de tu universidad.
           </p>
+          <a class="btn btn--outline home-hero__listings-link"
+             href="my-listings.html">
+            Ver mis publicaciones
+          </a>
         </div>
 
         <div class="search-panel">
           <div class="search-panel__tabs" aria-label="Buscar por tipo">
-            <a class="btn btn--primary" href="#rooms-heading">
+            <button class="btn btn--primary" type="button"
+                    data-search-type="rooms" aria-pressed="true">
               <span class="label-desktop">Busco habitación</span>
               <span class="label-mobile">Habitación</span>
-            </a>
+            </button>
 
-            <a class="btn btn--outline" href="#roomies-heading">
+            <button class="btn btn--outline" type="button"
+                    data-search-type="roomies" aria-pressed="false">
               <span class="label-desktop">Busco roomie</span>
               <span class="label-mobile">Roomie</span>
-            </a>
+            </button>
           </div>
 
           <form class="search-panel__form"
-                action="home.html"
+                action="../rooms/search.html"
                 method="get"
                 role="search">
 
@@ -195,8 +206,11 @@
           </form>
 
           <p class="search-panel__hint">
-            Búsquedas populares: PUCP · UPC Monterrico ·
-            Miraflores · San Miguel
+            Búsquedas populares:
+            <a href="#ubicacion" data-search-location="PUCP">PUCP</a> ·
+            <a href="#ubicacion" data-search-location="UPC Monterrico">UPC Monterrico</a> ·
+            <a href="#ubicacion" data-search-location="Miraflores">Miraflores</a> ·
+            <a href="#ubicacion" data-search-location="San Miguel">San Miguel</a>
           </p>
         </div>
       </div>
@@ -217,7 +231,7 @@
           <div class="home-discovery__cards home-discovery__cards--people">
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="../roomies/detail.html?id=1">
                 <div class="card__media card__media--person">
                   <img src="../../img/profiles/lucia.png"
                        alt="Fotografía de Lucía">
@@ -230,7 +244,7 @@
             </article>
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="../roomies/detail.html?id=2">
                 <div class="card__media card__media--person">
                   <img src="../../img/profiles/diego.png"
                        alt="Fotografía de Diego">
@@ -243,7 +257,7 @@
             </article>
 
             <article class="card person-card">
-              <a href="#roomies-heading">
+              <a href="../roomies/detail.html?id=3">
                 <div class="card__media card__media--person">
                   <img src="../../img/profiles/mariana.png"
                        alt="Fotografía de Mariana">
@@ -266,40 +280,40 @@
           <div class="home-discovery__cards home-discovery__cards--rooms">
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="../rooms/detail.html?id=1">
                 <div class="card__media card__media--room">
-                  <img src="../../img/rooms/habitacion-01.png"
+                  <img src="../../img/rooms/room-01.png"
                        alt="Habitación en San Miguel">
                 </div>
                 <div class="card__info">
                   <h3>S/ 980 al mes</h3>
-                  <p>San Miguel · 12 min PUCP</p>
+                  <p>San Miguel · 8 min de la PUCP</p>
                 </div>
               </a>
             </article>
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="../rooms/detail.html?id=2">
                 <div class="card__media card__media--room">
-                  <img src="../../img/rooms/habitacion-02.png"
-                       alt="Habitación amoblada en Miraflores">
+                  <img src="../../img/rooms/habitacion-01.png"
+                       alt="Habitación luminosa en Pueblo Libre">
                 </div>
                 <div class="card__info">
-                  <h3>S/ 1,250 al mes</h3>
-                  <p>Miraflores · Amoblada</p>
+                  <h3>S/ 890 al mes</h3>
+                  <p>Pueblo Libre · A 8 min de la PUCP</p>
                 </div>
               </a>
             </article>
 
             <article class="card room-card">
-              <a href="#rooms-heading">
+              <a href="../rooms/detail.html?id=3">
                 <div class="card__media card__media--room">
-                  <img src="../../img/rooms/habitacion-03.png"
-                       alt="Habitación en Surco">
+                  <img src="../../img/rooms/room-03.png"
+                       alt="Habitación tranquila en Magdalena">
                 </div>
                 <div class="card__info">
-                  <h3>S/ 850 al mes</h3>
-                  <p>Surco · Servicios incluidos</p>
+                  <h3>S/ 890 al mes</h3>
+                  <p>Magdalena · A 3.2 km de la PUCP</p>
                 </div>
               </a>
             </article>
@@ -330,25 +344,40 @@
             de convivencia estás buscando.
           </p>
 
-          <div class="assistant-panel__controls">
-            <div class="form-field">
-              <label for="consulta">Tu consulta</label>
-              <input
-                id="consulta"
-                name="consulta"
-                type="text"
-                placeholder="Busco una habitación cerca de mi universidad"
-                disabled
-              >
-            </div>
 
-            <button class="btn btn--primary"
-                    type="button"
-                    disabled>
-              Enviar
-            </button>
-          </div>
-        </div>
+<div class="assistant-panel__controls">
+  <div class="form-field">
+    <label for="consulta">Tu consulta</label>
+    <input
+      id="consulta"
+      name="consulta"
+      type="text"
+      placeholder="Busco una habitación cerca de mi universidad"
+      disabled
+    >
+  </div>
+
+  <div class="assistant-panel__actions">
+    <button
+      class="btn btn--secondary"
+      id="boton-microfono"
+      type="button"
+      disabled
+      aria-label="Activar micrófono"
+      title="Hablar"
+    >
+      <i class="fa-solid fa-microphone"></i>
+    </button>
+
+    <button
+      class="btn btn--primary"
+      type="button"
+      disabled
+    >
+      Enviar
+    </button>
+  </div>
+</div>
       </div>
     </section>
   </main>
@@ -381,8 +410,20 @@
 
         <nav aria-label="Enlaces del pie de página">
           <h3>Explorar</h3>
-          <a href="#roomies-heading">Buscar perfil</a>
-          <a href="#rooms-heading">Alquiler</a>
+
+          <a href="#roomies-heading">
+            Buscar perfil
+          </a>
+
+          <a href="#rooms-heading">
+            Alquiler
+          </a>
+
+          <!-- Acceso a ShareRoom Premium -->
+          <a href="subscriptions.html"
+            class="site-footer__premium">
+              Conocer ShareRoom Premium
+          </a>
         </nav>
 
         <section>
@@ -418,7 +459,7 @@
              alt="">
     </a>
 
-    <a href="#rooms-heading"
+    <a href="../rooms/search.html"
        aria-label="Buscar">
         <img src="../../img/icons/buscar.svg"
              alt="">
@@ -430,19 +471,25 @@
              alt="">
     </a>
 
-    <span aria-label="Mensajes, próximamente"
-          aria-disabled="true">
+    <a href="../roomies/messages.html" aria-label="Mensajes">
         <img src="../../img/icons/mensajes.svg"
              alt="">
-    </span>
-
-    <span aria-label="Perfil, próximamente"
-          aria-disabled="true">
+    </a>
+    
+    <a href="profile.html"
+      aria-label="Mi perfil">
         <img src="../../img/icons/perfil.svg"
-             alt="">
-    </span>
+            alt="">
+    </a>
+
 
 </nav>
-
+  <script src="../../js/localstorage.js" defer></script>
+  <script src="../../js/rooms-data.js" defer></script>
+  <script src="../../js/session.js" defer></script>
+  <script src="../../js/home.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
+  <script src="../../js/room-store.js" defer></script>
+  <script src="../../js/agent.js" defer></script>
 </body>
 </html>

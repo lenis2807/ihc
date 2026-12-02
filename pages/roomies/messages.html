@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensajes | ShareRoom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <header class="site-header site-header--desktop">
+    <div class="site-header__inner">
+      <a class="site-logo" href="../../index.html"><span class="site-logo__symbol">SR</span> ShareRoom</a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="../../index.html">Inicio</a><a data-search-link href="search.html">Buscar roomies</a>
+        <a href="../rooms/search.html">Habitaciones</a><a class="site-nav__link--active" href="messages.html" aria-current="page">Mensajes</a>
+      </nav>
+      <div class="site-header__actions"><a class="btn btn--outline" href="../account/favorites.html#roomies">Perfiles guardados</a></div>
+    </div>
+  </header>
+
+  <main class="roomie-messages" aria-label="Mensajes">
+    <section class="roomie-messages__inbox" aria-labelledby="messages-title">
+      <div class="roomie-messages__inbox-head"><a class="roomie-messages__browse" data-search-link href="search.html">← Buscar roomies</a><h1 id="messages-title">Mensajes</h1><p>Tus conversaciones</p></div>
+      <label class="roomie-messages__search"><span class="sr-only">Buscar conversación</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input type="search" data-conversation-search placeholder="Buscar conversación"></label>
+      <div class="roomie-messages__conversation-list" data-conversation-list aria-label="Conversaciones"></div>
+      <p class="roomie-messages__empty-small" data-conversations-empty hidden>No hay conversaciones que coincidan.</p>
+    </section>
+
+    <section class="roomie-messages__chat" data-chat aria-label="Conversación" hidden>
+      <header class="roomie-messages__chat-head">
+        <button class="roomie-messages__back" data-chat-back type="button" aria-label="Volver a conversaciones">←</button>
+        <img data-chat-image src="" alt="">
+        <div><h2 data-chat-name></h2><p data-chat-activity></p></div>
+        <a class="roomie-messages__profile-link" data-chat-profile href="search.html">Ver perfil</a>
+      </header>
+      <div class="roomie-messages__history" data-message-list aria-live="polite"></div>
+      <form class="roomie-messages__composer" data-message-form>
+        <label class="sr-only" for="roomie-message-input">Escribe un mensaje</label>
+        <textarea id="roomie-message-input" data-message-input rows="1" maxlength="2000" placeholder="Escribe un mensaje..."></textarea>
+        <button class="btn btn--primary" type="submit" aria-label="Enviar mensaje">Enviar <span aria-hidden="true">➤</span></button>
+      </form>
+      <p class="roomie-messages__hint">Enter para enviar · Shift + Enter para una nueva línea</p>
+    </section>
+
+    <section class="roomie-messages__no-selection" data-message-empty>
+      <div aria-hidden="true">✉</div><h2>Elige una conversación</h2><p>Selecciona un perfil para ver el historial y continuar la conversación.</p>
+    </section>
+
+    <aside class="roomie-messages__sidebar" data-roomie-sidebar hidden aria-label="Información del perfil">
+      <img class="roomie-messages__side-photo" data-side-image src="" alt="">
+      <h2 data-side-name></h2><p class="roomie-messages__side-identity" data-side-identity></p>
+      <p class="roomie-messages__side-location" data-side-locations></p>
+      <a class="btn btn--outline" data-side-profile href="search.html">Ver perfil</a>
+      <section class="roomie-messages__about"><h3>Sobre la conversación</h3><p>Conoce el perfil y coordina con claridad antes de compartir vivienda.</p></section>
+      <section class="roomie-messages__safety"><strong>Cuida tu seguridad</strong><p>No transfieras dinero antes de visitar el espacio y verificar los detalles.</p></section>
+    </aside>
+  </main>
+
+  <script src="../../js/roomies-data.js" defer></script>
+  <script src="../../js/roomie-message-store.js" defer></script>
+  <script src="../../js/roomie-messages.js" defer></script>
+  <script src="../../js/mobile-nav.js" defer></script>
+</body>
+</html>
